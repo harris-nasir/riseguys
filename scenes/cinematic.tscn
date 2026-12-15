@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://b5y381tep7af8"]
 
-[ext_resource type="Script" uid="uid://c6xk2uy0c06xd" path="res://scripts/cinematic 1.gd" id="1_s2kuw"]
-[ext_resource type="Texture2D" uid="uid://cfd3kcl4sx54m" path="res://images/cinematic bg.png" id="2_8v2vr"]
-[ext_resource type="FontFile" uid="uid://b5clmwnqwmlpv" path="res://fonts/TitanOne-Regular.ttf" id="3_5u57e"]
-[ext_resource type="AudioStream" uid="uid://c0s7vevb1u2ns" path="res://music/RiseGuys_first_cinematic.mp3" id="4_1ld4k"]
+[ext_resource type="Script" uid="uid://c6xk2uy0c06xd" path="res://scripts/cinematic.gd" id="1_s2kuw"]
+[ext_resource type="Texture2D" uid="uid://cfd3kcl4sx54m" path="res://art/ui/stripes_background.png" id="2_8v2vr"]
+[ext_resource type="FontFile" uid="uid://b5clmwnqwmlpv" path="res://fonts/titan_one_regular.ttf" id="3_5u57e"]
+[ext_resource type="AudioStream" uid="uid://c0s7vevb1u2ns" path="res://music/intro_cinematic.mp3" id="4_1ld4k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8w0r3"]
 bg_color = Color(0, 0, 0, 0.4627451)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
 border_color = Color(0, 1, 1, 1)
-corner_radius_top_left = 35
-corner_radius_top_right = 35
+corner_radius_top_left = 58
+corner_radius_top_right = 58
 
 [sub_resource type="Animation" id="Animation_883qk"]
 length = 0.001
@@ -61,13 +61,14 @@ grow_vertical = 2
 script = ExtResource("1_s2kuw")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=761425928]
-position = Vector2(581, 280)
+position = Vector2(968.3333, 466.66666)
+scale = Vector2(1.6666666, 1.6666666)
 texture = ExtResource("2_8v2vr")
 
 [node name="CinematicArt" type="Sprite2D" parent="." unique_id=65811372]
 z_index = 1
-position = Vector2(578, 233.00006)
-scale = Vector2(0.365, 0.365)
+position = Vector2(963.3333, 388.33344)
+scale = Vector2(0.60833335, 0.60833335)
 
 [node name="DialogueBox" type="PanelContainer" parent="." unique_id=1223285129]
 layout_mode = 1
@@ -76,10 +77,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -270.5
-offset_top = 117.0
-offset_right = 270.5
-offset_bottom = 242.0
+offset_left = -450.83334
+offset_top = 195.0
+offset_right = 450.83334
+offset_bottom = 403.33334
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8w0r3")
@@ -89,9 +90,10 @@ layout_mode = 2
 
 [node name="DialogueText" type="RichTextLabel" parent="DialogueBox/MarginContainer" unique_id=1230539443]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(1, 0, 0.47058824, 1)
-theme_override_constants/outline_size = 3
 theme_override_fonts/normal_font = ExtResource("3_5u57e")
+theme_override_font_sizes/normal_font_size = 27
+theme_override_colors/font_outline_color = Color(1, 0, 0.47058824, 1)
+theme_override_constants/outline_size = 5
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
