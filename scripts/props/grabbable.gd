@@ -1,8 +1,8 @@
 class_name Grabbable
 extends CharacterBody2D
 
-## Anything the player can grab, push and pull.
-## While held, the player's GRAB state moves it; otherwise it just falls.
+## anything the player can grab, push and pull
+## while held the player's GRAB state moves it, otherwise it just falls
 
 var is_held := false
 

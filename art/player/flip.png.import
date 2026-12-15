@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xoeea2iwsu38"
-path="res://.godot/imported/wall_climb.png-a1452ad3531370c18416ea90f6f342f1.ctex"
+uid="uid://cnr77gmfw7vb6"
+path="res://.godot/imported/flip.png-a561c59a734bff6fd48dda86647568c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/player/wall_climb.png"
-dest_files=["res://.godot/imported/wall_climb.png-a1452ad3531370c18416ea90f6f342f1.ctex"]
+source_file="res://art/player/flip.png"
+dest_files=["res://.godot/imported/flip.png-a561c59a734bff6fd48dda86647568c1.ctex"]
 
 [params]
 
