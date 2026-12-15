@@ -16,5 +16,23 @@ position = Vector2(528, 2448)
 floor_snap_length = 4.0
 safe_margin = 0.2
 
+[node name="Music" type="FmodEventEmitter2D" parent="PlayerController" unique_id=481129022]
+event_guid = "{15034df4-60a8-44a6-9025-6900b0b1971b}"
+autoplay = true
+volume = 0.7
+position = Vector2(-88, -408)
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="PlayerController" unique_id=651470101]
+bank_paths = ["res://fmod_banks/Desktop/Player.bank", "res://fmod_banks/Desktop/Master.bank", "res://fmod_banks/Desktop/Music.bank"]
+
+[node name="Jump" type="FmodEventEmitter2D" parent="PlayerController" unique_id=1382024374]
+event_guid = "{5568f07f-c478-4375-ae58-4c9e7eb19d09}"
+position = Vector2(-88, -408)
+
+[node name="FmodListener2D" type="FmodListener2D" parent="PlayerController" unique_id=56724244]
+
+[node name="Footsteps" type="FmodEventEmitter2D" parent="PlayerController" unique_id=189101621]
+event_guid = "{ac0506aa-da42-4e34-bc3c-55ef4da76530}"
+
 [node name="Crate" parent="." unique_id=1864319949 instance=ExtResource("3_fr1um")]
 position = Vector2(1770, 1902)

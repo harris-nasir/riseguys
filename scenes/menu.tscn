@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://doa6sqrkd1sjk" path="res://scripts/menu.gd" id="1_qsym1"]
 [ext_resource type="Texture2D" uid="uid://cfd3kcl4sx54m" path="res://art/ui/stripes_background.png" id="2_12qv6"]
 [ext_resource type="Texture2D" uid="uid://d00bx5qr8o5et" path="res://art/ui/indizu_logo.png" id="3_msbhf"]
-[ext_resource type="AudioStream" uid="uid://v6723ftbskuv" path="res://music/main_theme.mp3" id="4_qsym1"]
 [ext_resource type="Script" uid="uid://my2o72gcqfhq" path="res://scripts/parallax_logo.gd" id="5_qsym1"]
 [ext_resource type="Texture2D" uid="uid://d3p5i8quleaq4" path="res://art/ui/rise_guys_logo.png" id="6_6bge2"]
 
@@ -190,6 +189,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qsym1")
 
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=31336501]
+bank_paths = ["res://fmod_banks/Desktop/Master.bank", "res://fmod_banks/Desktop/Music.bank"]
+
+[node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=141159956]
+
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1090464550]
+event_name = "event:/Music/Song 1"
+event_guid = "{15034df4-60a8-44a6-9025-6900b0b1971b}"
+autoplay = true
+
 [node name="Background" type="Sprite2D" parent="." unique_id=1031907969]
 self_modulate = Color(0.3770153, 0.2675579, 0, 1)
 position = Vector2(968.3333, 561.6666)
@@ -207,12 +216,6 @@ texture = ExtResource("3_msbhf")
 
 [node name="logo IG Fade" type="AnimationPlayer" parent="logo IG" unique_id=489575900]
 libraries/ = SubResource("AnimationLibrary_mnkgh")
-
-[node name="Main001Demo150Bpm44_1Khz" type="AudioStreamPlayer" parent="." unique_id=1735662786]
-stream = ExtResource("4_qsym1")
-volume_db = -6.411
-autoplay = true
-parameters/looping = true
 
 [node name="Node 2D" type="Node2D" parent="." unique_id=228705341]
 script = ExtResource("5_qsym1")

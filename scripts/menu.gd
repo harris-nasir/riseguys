@@ -5,7 +5,7 @@ extends Control
 @onready var IG_logo_anim = $"logo IG/logo IG Fade"
 @onready var RG_logo = $"Node 2D/Logo RG"
 @onready var RG_logo_anim = $"Node 2D/Logo RG/AnimationPlayer"
-@onready var music = $Main001Demo150Bpm44_1Khz
+
 
 const CINEMATIC := "res://scenes/cinematic.tscn"
 
@@ -14,7 +14,6 @@ var can_start := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	RG_logo.hide()
-	music.play()
 	IG_logo_anim.play("Fade")
 
 func _on_logo_ig_fade_animation_finished(_anim_name: StringName) -> void:

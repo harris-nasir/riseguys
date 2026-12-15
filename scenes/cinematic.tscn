@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c6xk2uy0c06xd" path="res://scripts/cinematic.gd" id="1_s2kuw"]
 [ext_resource type="Texture2D" uid="uid://cfd3kcl4sx54m" path="res://art/ui/stripes_background.png" id="2_8v2vr"]
 [ext_resource type="FontFile" uid="uid://b5clmwnqwmlpv" path="res://fonts/titan_one_regular.ttf" id="3_5u57e"]
-[ext_resource type="AudioStream" uid="uid://c0s7vevb1u2ns" path="res://music/intro_cinematic.mp3" id="4_1ld4k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8w0r3"]
 bg_color = Color(0, 0, 0, 0.4627451)
@@ -90,20 +89,15 @@ layout_mode = 2
 
 [node name="DialogueText" type="RichTextLabel" parent="DialogueBox/MarginContainer" unique_id=1230539443]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("3_5u57e")
-theme_override_font_sizes/normal_font_size = 27
 theme_override_colors/font_outline_color = Color(1, 0, 0.47058824, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("3_5u57e")
+theme_override_font_sizes/normal_font_size = 27
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Cinematic1" type="AudioStreamPlayer" parent="." unique_id=217108519]
-stream = ExtResource("4_1ld4k")
-autoplay = true
-parameters/looping = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1594292109]
 z_index = 2
@@ -117,3 +111,13 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=246420998]
 libraries/ = SubResource("AnimationLibrary_kqd23")
+
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=379972285]
+event_name = "event:/Music/Cinematic"
+event_guid = "{f274824c-b101-4a47-a08b-07d8986fe807}"
+autoplay = true
+
+[node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=718374260]
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=486515871]
+bank_paths = ["res://fmod_banks/Desktop/Master.bank", "res://fmod_banks/Desktop/Music.bank"]

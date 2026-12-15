@@ -42,7 +42,6 @@ var text_speed := 35.0
 
 
 func _ready():
-	music.play()
 	fade_in.play("fade_in_cinematic")
 	show_slide()
 

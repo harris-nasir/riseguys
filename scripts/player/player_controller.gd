@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var FootstepTimer = 0
+var FootstepTimerReset = 0.3
 enum STATE {
 	FALL,
 	FLOOR,
@@ -131,6 +133,7 @@ func switch_state(to_state: STATE) -> void:
 				switch_state(STATE.JUMP)
 
 		STATE.JUMP:
+			$Jump.play()
 			if previous_state != STATE.TURNING:
 				animated_sprite.play("jump")
 			velocity.y = jump_velocity
@@ -143,6 +146,7 @@ func switch_state(to_state: STATE) -> void:
 			reset_physics_interpolation()
 		
 		STATE.LEDGE_JUMP:
+			$Jump.play()
 			animated_sprite.play("flip")
 			velocity.y = ledge_jump_velocity
 			is_sprinting = false
@@ -154,6 +158,7 @@ func switch_state(to_state: STATE) -> void:
 			is_sprinting = false
 		
 		STATE.WALL_JUMP:
+			$Jump.play()
 			animated_sprite.play("jump")
 			velocity.y = wall_jump_velocity
 			set_facing_direction(-facing_direction)
@@ -215,6 +220,10 @@ func process_state(delta: float) -> void:
 			else:
 				if get_input_direction():
 					animated_sprite.play("walk")
+					if FootstepTimer <= 0:
+						$Footsteps.play()
+						FootstepTimer = FootstepTimerReset
+					FootstepTimer -= delta
 				else:
 					animated_sprite.play("idle")
 				handle_movement()
