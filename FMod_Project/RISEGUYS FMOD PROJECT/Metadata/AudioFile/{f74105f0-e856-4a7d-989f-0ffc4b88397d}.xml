@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{f74105f0-e856-4a7d-989f-0ffc4b88397d}">
+		<property name="assetPath">
+			<value>Music/Rise Guys Soundtrack 1 DEMO_150bpm_48Khz.ogg</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>136</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{be1cfd78-a597-4b5c-97df-e9b2b78f6e30}</destination>
+		</relationship>
+	</object>
+</objects>

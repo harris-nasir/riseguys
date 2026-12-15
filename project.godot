@@ -19,6 +19,10 @@ run/main_scene="uid://dh7vj1r3hmm3p"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+FmodManager="*res://addons/fmod/FmodManager.gd"
+
 [display]
 
 window/size/viewport_width=480
@@ -32,6 +36,10 @@ window/vsync/vsync_mode=0
 [dotnet]
 
 project/assembly_name="RiseGuys"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/fmod/plugin.cfg")
 
 [input]
 

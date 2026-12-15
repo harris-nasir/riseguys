@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bhidt03k44of4"
+path="res://.godot/imported/Jump-004.ogg-ef1dbae4a96975e6d5fe6a113e033339.oggvorbisstr"
+
+[deps]
+
+source_file="res://FMod_Project/RISEGUYS FMOD PROJECT/Assets/Player/Jump/Jump-004.ogg"
+dest_files=["res://.godot/imported/Jump-004.ogg-ef1dbae4a96975e6d5fe6a113e033339.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

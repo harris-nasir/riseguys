@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Workspace" id="{fbf3fb14-2915-4d94-a679-06e8474ceba0}">
+		<property name="builtBanksOutputDirectory">
+			<value>C:/Users/AlexHome/Documents/GitHub/riseguys/fmod_banks</value>
+		</property>
+		<property name="builtBanksMirrorBrowserFolderHierarchy">
+			<value>true</value>
+		</property>
+		<relationship name="masterEventFolder">
+			<destination>{3c18c159-b30e-423e-8249-d4de0af7f41a}</destination>
+		</relationship>
+		<relationship name="masterTagFolder">
+			<destination>{91d1d2b6-cc03-4149-b35b-90cbb19e3790}</destination>
+		</relationship>
+		<relationship name="masterEffectPresetFolder">
+			<destination>{acf17630-f19f-4910-8e4d-06fab5e41884}</destination>
+		</relationship>
+		<relationship name="masterParameterPresetFolder">
+			<destination>{f305baf4-b04a-4977-8109-bbb39e4fee60}</destination>
+		</relationship>
+		<relationship name="masterBankFolder">
+			<destination>{98c1204c-94a6-4472-a19e-d56aa1e605b2}</destination>
+		</relationship>
+		<relationship name="masterSandboxFolder">
+			<destination>{a262714c-5c92-4bec-988c-be6f7e0fdebc}</destination>
+		</relationship>
+		<relationship name="masterAssetFolder">
+			<destination>{be1cfd78-a597-4b5c-97df-e9b2b78f6e30}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{683d707b-00f1-43ff-b069-ab5c758647f8}</destination>
+		</relationship>
+		<relationship name="profilerSessionFolder">
+			<destination>{021fe144-6361-4046-bd19-ebb90fbc607b}</destination>
+		</relationship>
+		<relationship name="platforms">
+			<destination>{d1405c21-67e5-4dd6-a1af-a451a33f6701}</destination>
+		</relationship>
+	</object>
+</objects>

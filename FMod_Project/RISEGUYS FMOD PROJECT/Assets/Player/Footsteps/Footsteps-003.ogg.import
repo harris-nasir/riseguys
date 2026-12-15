@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cq2yposmi14cy"
+path="res://.godot/imported/Footsteps-003.ogg-8d06ec2074cf499299c165d38812e1c4.oggvorbisstr"
+
+[deps]
+
+source_file="res://FMod_Project/RISEGUYS FMOD PROJECT/Assets/Player/Footsteps/Footsteps-003.ogg"
+dest_files=["res://.godot/imported/Footsteps-003.ogg-8d06ec2074cf499299c165d38812e1c4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{74ba21b9-ef34-44b9-b154-6d95b1159e87}">
+		<property name="name">
+			<value>Impact Strength</value>
+		</property>
+		<relationship name="folder">
+			<destination>{f305baf4-b04a-4977-8109-bbb39e4fee60}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{2d8841c4-f2b2-4664-adaa-21d64e271af9}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{2d8841c4-f2b2-4664-adaa-21d64e271af9}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>101</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

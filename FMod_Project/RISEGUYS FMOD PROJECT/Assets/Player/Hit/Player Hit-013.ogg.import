@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ka2nxwdo6ua7"
+path="res://.godot/imported/Player Hit-013.ogg-439da949ddd39d47f70df674063f2aa4.oggvorbisstr"
+
+[deps]
+
+source_file="res://FMod_Project/RISEGUYS FMOD PROJECT/Assets/Player/Hit/Player Hit-013.ogg"
+dest_files=["res://.godot/imported/Player Hit-013.ogg-439da949ddd39d47f70df674063f2aa4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

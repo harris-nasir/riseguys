@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{6e7203cb-4ed7-4689-9ce1-c463cbac7b71}">
+		<property name="assetPath">
+			<value>Player/Hit/Player Hit-013.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.25</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{be1cfd78-a597-4b5c-97df-e9b2b78f6e30}</destination>
+		</relationship>
+	</object>
+</objects>

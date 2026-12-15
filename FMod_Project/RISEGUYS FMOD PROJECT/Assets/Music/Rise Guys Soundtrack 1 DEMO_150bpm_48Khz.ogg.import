@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bvdfi0c3myf6r"
+path="res://.godot/imported/Rise Guys Soundtrack 1 DEMO_150bpm_48Khz.ogg-da3f70ba7b8af28a3a7254660b3383a6.oggvorbisstr"
+
+[deps]
+
+source_file="res://FMod_Project/RISEGUYS FMOD PROJECT/Assets/Music/Rise Guys Soundtrack 1 DEMO_150bpm_48Khz.ogg"
+dest_files=["res://.godot/imported/Rise Guys Soundtrack 1 DEMO_150bpm_48Khz.ogg-da3f70ba7b8af28a3a7254660b3383a6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

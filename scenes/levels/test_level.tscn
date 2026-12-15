@@ -18,3 +18,24 @@ fall_time_from_apex = 0.3
 double_jump_height = 3.0
 wall_jump_height = 3.0
 wall_jump_push = 2.0
+
+[node name="Music" type="FmodEventEmitter2D" parent="PlayerController" unique_id=718778765]
+event_name = "event:/Music/Song 1"
+event_guid = "{15034df4-60a8-44a6-9025-6900b0b1971b}"
+autoplay = true
+volume = 0.7
+position = Vector2(-88, -408)
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="PlayerController" unique_id=399580078]
+bank_paths = ["res://fmod_banks/Desktop/Player.bank", "res://fmod_banks/Desktop/Master.bank", "res://fmod_banks/Desktop/Music.bank"]
+
+[node name="Jump" type="FmodEventEmitter2D" parent="PlayerController" unique_id=88273564]
+event_name = "event:/Player/Jump"
+event_guid = "{5568f07f-c478-4375-ae58-4c9e7eb19d09}"
+position = Vector2(-88, -408)
+
+[node name="FmodListener2D" type="FmodListener2D" parent="PlayerController" unique_id=1531632762]
+
+[node name="Footsteps" type="FmodEventEmitter2D" parent="PlayerController" unique_id=571460835]
+event_name = "event:/Player/Footsteps"
+event_guid = "{ac0506aa-da42-4e34-bc3c-55ef4da76530}"
