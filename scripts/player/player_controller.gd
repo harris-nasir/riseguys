@@ -12,6 +12,7 @@ enum STATE {
 	WALL_JUMP,
 	WALL_CLIMB,
 	DASH,
+	GRAB,
 	TURNING,
 }
 
@@ -25,11 +26,12 @@ const TILE := 16.0
 @export var ledge_jump_height := 2.0 ## tiles
 @export var max_fall_speed := 24.0 ## tiles/s. if this is too low falls get slower than they should
 
-@export_group("Run")
+@export_group("Movement")
 @export var walk_speed := 6.0 ## tiles/s
 @export var walk_accel_time := 0.06 ## seconds to get to walk speed (same for stopping)
 @export var sprint_speed := 10.0 ## tiles/s
 @export var sprint_accel_time := 0.3 ## seconds to get to sprint speed
+@export var grab_speed := 3.0 ## tiles/s
 
 @export_group("Float", "float")
 @export var float_sink_speed := 2.0 ## tiles/s
@@ -70,6 +72,8 @@ var sprint_velocity: float:
 	get: return sprint_speed * TILE
 var sprint_acceleration: float:
 	get: return sprint_velocity / sprint_accel_time
+var grab_velocity : float:
+	get: return grab_speed * TILE
 var float_velocity: float:
 	get: return float_sink_speed * TILE
 var float_gravity: float:
@@ -102,6 +106,7 @@ var dash_velocity: float:
 @onready var jump_buffer: Timer = %JumpBuffer
 @onready var pivot: Node2D = %Pivot
 @onready var state_label: Label = %DebugStateLabel
+@onready var grab_ray_cast: RayCast2D = $Pivot/GrabRayCast
 
 var active_state := STATE.FALL
 var facing_direction := 1.0
@@ -110,10 +115,12 @@ var dash_jump_buffer := false
 var can_double_jump := false
 var can_dash := false
 var is_sprinting := false
+var grabbed: Grabbable
 
 func _ready() -> void:
 	switch_state(active_state)
 	ledge_climb_ray_cast.add_exception(self)
+	grab_ray_cast.add_exception(self)
 	state_label.visible = OS.is_debug_build()
 
 
@@ -128,6 +135,9 @@ func _physics_process(delta: float) -> void:
 func switch_state(to_state: STATE) -> void:
 	var previous_state := active_state
 	active_state = to_state
+	
+	if previous_state == STATE.GRAB and to_state != STATE.GRAB:
+		release_grab()
 	
 	match active_state:
 		STATE.FALL:
@@ -206,6 +216,15 @@ func switch_state(to_state: STATE) -> void:
 			can_dash = previous_state == STATE.FLOOR or previous_state == STATE.WALL_SLIDE
 			dash_jump_buffer = false
 		
+		STATE.GRAB:
+			grabbed = get_grab_target()
+			velocity = Vector2.ZERO
+			is_sprinting = false
+			# both move together, so they ignore each other while held
+			add_collision_exception_with(grabbed)
+			grabbed.add_collision_exception_with(self)
+			grabbed.is_held = true
+		
 		STATE.TURNING:
 			set_facing_direction(-facing_direction)
 
@@ -252,6 +271,8 @@ func process_state(delta: float) -> void:
 			
 			if not is_on_floor():
 				switch_state(STATE.FALL)
+			elif Input.is_action_pressed("grab") and get_grab_target():
+				switch_state(STATE.GRAB)
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.JUMP)
 			elif Input.is_action_just_pressed("sprint"):
@@ -364,6 +385,22 @@ func process_state(delta: float) -> void:
 			elif can_wall_slide():
 				switch_state(STATE.WALL_SLIDE)
 		
+		STATE.GRAB:
+			velocity.x = move_toward(velocity.x, get_input_direction() * grab_velocity, walk_acceleration * delta)
+			# if either one would hit something, neither moves
+			var step := Vector2(velocity.x * delta, 0)
+			if test_move(global_transform, step) or grabbed.test_move(grabbed.global_transform, step):
+				velocity.x = 0
+			grabbed.velocity = Vector2(velocity.x, 0)
+			grabbed.move_and_slide()
+			# swap in animated_sprite.play("grab") when the art exists
+			animated_sprite.play("walk" if velocity.x else "idle")
+			
+			if not Input.is_action_pressed("grab") or not grabbed.is_on_floor():
+				switch_state(STATE.FLOOR)
+			elif not is_on_floor():
+				switch_state(STATE.FALL)
+		
 		STATE.TURNING:
 			# maybe a turning sprite animation
 			if signf(velocity.x) == facing_direction and is_input_against_facing():
@@ -435,6 +472,18 @@ func ledge_climb_offset() -> Vector2:
 
 func can_wall_slide() -> bool:
 	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()
+
+
+func get_grab_target() -> Grabbable:
+	return grab_ray_cast.get_collider() as Grabbable
+
+
+func release_grab() -> void:
+	if is_instance_valid(grabbed):
+		remove_collision_exception_with(grabbed)
+		grabbed.remove_collision_exception_with(self)
+		grabbed.is_held = false
+	grabbed = null
 
 
 func get_input_direction() -> float:

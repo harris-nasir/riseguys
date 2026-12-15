@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://cn8i7wbeeftfc" path="res://resources/tilesets/prototype_terrain.tres" id="1_5mn7q"]
 [ext_resource type="PackedScene" uid="uid://bimrbusqh5ikp" path="res://prefabs/player/player_controller.tscn" id="2_41f4w"]
+[ext_resource type="PackedScene" uid="uid://cn8tqvowt57yl" path="res://prefabs/props/crate.tscn" id="3_fr1um"]
 
 [node name="MovementTest" type="Node2D" unique_id=1692643384]
 
@@ -18,3 +19,6 @@ fall_time_from_apex = 0.3
 double_jump_height = 3.0
 wall_jump_height = 3.0
 wall_jump_push = 2.0
+
+[node name="Crate" parent="." unique_id=1864319949 instance=ExtResource("3_fr1um")]
+position = Vector2(134, 404)

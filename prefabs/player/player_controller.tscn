@@ -413,6 +413,9 @@ unique_name_in_owner = true
 position = Vector2(0, -3)
 target_position = Vector2(8, 0)
 
+[node name="GrabRayCast" type="RayCast2D" parent="Pivot" unique_id=1897540588]
+target_position = Vector2(8, 0)
+
 [node name="CameraOffset" type="Node2D" parent="." unique_id=54192511]
 position = Vector2(0, -8)
 

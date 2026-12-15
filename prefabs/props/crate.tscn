@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cn8tqvowt57yl"]
+
+[ext_resource type="Script" uid="uid://c88my2py7ms4a" path="res://scripts/props/crate.gd" id="1_kqe4l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqe4l"]
+size = Vector2(16, 16)
+
+[node name="Crate" type="CharacterBody2D" unique_id=1864319949]
+script = ExtResource("1_kqe4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=504138963]
+shape = SubResource("RectangleShape2D_kqe4l")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=2094775828]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.6, 0.4, 0.2, 1)
