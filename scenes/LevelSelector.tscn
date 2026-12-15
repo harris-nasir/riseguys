@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://bydj0rwov15ds"]
+
+[ext_resource type="Script" uid="uid://bl7s35qgn6bgo" path="res://scripts/level_selector_control.gd" id="1_8ixoo"]
+[ext_resource type="Texture2D" uid="uid://ba3rqjumjjtuc" path="res://icon.svg" id="2_emkfd"]
+
+[sub_resource type="Gradient" id="Gradient_k3883"]
+offsets = PackedFloat32Array(0, 0.40465117, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9560706, 0.95607084, 3.080368e-06, 1, 1, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7gwn2"]
+gradient = SubResource("Gradient_k3883")
+width = 1280
+height = 720
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vwle4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="LevelSelector" type="Node2D" unique_id=32558691]
+
+[node name="LevelSelectorControl" type="Control" parent="." unique_id=1613244298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ixoo")
+
+[node name="TextureRect" type="TextureRect" parent="LevelSelectorControl" unique_id=1335522761]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_7gwn2")
+
+[node name="ColorRect" type="ColorRect" parent="LevelSelectorControl" unique_id=1381605654]
+layout_mode = 1
+offset_top = 40.0
+offset_right = 1280.0
+offset_bottom = 120.0
+color = Color(0.16862746, 0.16862746, 0.16862746, 0.9529412)
+
+[node name="TheNextLevelIsLabel" type="Label" parent="LevelSelectorControl/ColorRect" unique_id=933499795]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -11.5
+offset_right = 72.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "The Next Level Is..."
+
+[node name="Level1Button" type="Button" parent="LevelSelectorControl" unique_id=879377816]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 136.0
+offset_right = 1074.0
+offset_bottom = 635.0
+
+[node name="Level2Button" type="Button" parent="LevelSelectorControl" unique_id=230942388]
+visible = false
+layout_mode = 0
+offset_left = 221.0
+offset_top = 136.0
+offset_right = 1074.0
+offset_bottom = 635.0
+
+[node name="Level3Button" type="Button" parent="LevelSelectorControl" unique_id=695636244]
+visible = false
+layout_mode = 0
+offset_left = 221.0
+offset_top = 136.0
+offset_right = 1074.0
+offset_bottom = 635.0
+theme_override_icons/icon = ExtResource("2_emkfd")
+
+[node name="MenuButton" type="Button" parent="LevelSelectorControl" unique_id=984655144]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 666.0
+offset_right = 91.0
+offset_bottom = 697.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_vwle4")
+text = "Menu"
+
+[node name="LeftButton" type="Button" parent="LevelSelectorControl" unique_id=1332942001]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 324.0
+offset_right = 159.0
+offset_bottom = 355.0
+scale = Vector2(1.0706699, 4.409476)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vwle4")
+text = "Left Arrow"
+
+[node name="RightButton" type="Button" parent="LevelSelectorControl" unique_id=858643688]
+layout_mode = 0
+offset_left = 1131.9999
+offset_top = 315.99997
+offset_right = 1221.9999
+offset_bottom = 346.99997
+scale = Vector2(1.0706699, 4.409476)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vwle4")
+text = "Right Arrow
+"
+
+[node name="LevelTitleLabel" type="Label" parent="LevelSelectorControl" unique_id=2061599664]
+layout_mode = 0
+offset_left = 578.0
+offset_top = 669.0
+offset_right = 656.0
+offset_bottom = 692.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Level Title"
+
+[node name="DayNightIndicator" type="Sprite2D" parent="LevelSelectorControl" unique_id=441740690]
+position = Vector2(700, 681)
+scale = Vector2(0.5, 0.5)
+
+[connection signal="pressed" from="LevelSelectorControl/Level1Button" to="LevelSelectorControl" method="_on_level_1_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/Level2Button" to="LevelSelectorControl" method="_on_level_2_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/Level3Button" to="LevelSelectorControl" method="_on_level_3_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/MenuButton" to="LevelSelectorControl" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/LeftButton" to="LevelSelectorControl" method="_on_left_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/RightButton" to="LevelSelectorControl" method="_on_right_button_pressed"]
