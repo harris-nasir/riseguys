@@ -19,31 +19,31 @@ enum STATE {
 const TILE := 96.0
 
 @export_group("Jump")
-@export var jump_height := 3.0 ## tiles, when holding jump
-@export var jump_time_to_apex := 0.35 ## seconds to reach the top
-@export var fall_time_from_apex := 0.3 ## seconds to fall back down. lower than apex time feels snappier
-@export var ledge_jump_height := 2.0 ## tiles
-@export var max_fall_speed := 24.0 ## tiles/s
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var jump_height := 3.0 ## when holding jump
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var jump_time_to_apex := 0.35 ## to reach the top
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var fall_time_from_apex := 0.3 ## to fall back down. lower than apex time feels snappier
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var ledge_jump_height := 2.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles/s") var max_fall_speed := 24.0
 
 @export_group("Movement")
-@export var walk_speed := 6.0 ## tiles/s
-@export var walk_accel_time := 0.06 ## seconds to get to walk speed (same for stopping)
-@export var sprint_speed := 10.0 ## tiles/s
-@export var sprint_accel_time := 0.3 ## seconds to get to sprint speed
-@export var grab_speed := 3.0 ## tiles/s
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles/s") var walk_speed := 6.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var walk_accel_time := 0.06 ## to get to walk speed (same for stopping)
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles/s") var sprint_speed := 10.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var sprint_accel_time := 0.3 ## to get to sprint speed
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles/s") var grab_speed := 3.0
 
 @export_group("Wall", "wall")
-@export var wall_slide_speed := 5.0 ## tiles/s
-@export var wall_slide_settle_time := 0.15 ## seconds to get to slide speed
-@export var wall_jump_height := 3 ## tiles
-@export var wall_jump_push := 2 ## tiles pushed off the wall before you get control back
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles/s") var wall_slide_speed := 5.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var wall_slide_settle_time := 0.15 ## to get to slide speed
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var wall_jump_height := 3
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var wall_jump_push := 2 ## pushed off the wall before you get control back
 
 @export_group("Dive", "dive")
-@export var dive_speed := 10.0 ## tiles/s
-@export var dive_hop_height := 0.5 ## tiles, small hop at the start of the dive
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles/s") var dive_speed := 10.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var dive_hop_height := 0.5 ## small hop at the start of the dive
 
 @export_group("Slide", "slide")
-@export var slide_duration := 0.5 ## seconds
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var slide_duration := 0.5
 
 var jump_deceleration: float:
 	get: return 2.0 * jump_height * TILE / pow(jump_time_to_apex, 2)

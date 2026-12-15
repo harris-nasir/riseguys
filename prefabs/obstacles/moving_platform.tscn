@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c011n8p5y30rw"]
+
+[ext_resource type="Script" uid="uid://dhv2i1rck1mwf" path="res://scripts/obstacles/moving_platform.gd" id="1_ttyyp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttyyp"]
+size = Vector2(288, 48)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=1461152825]
+script = ExtResource("1_ttyyp")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=857163456]
+shape = SubResource("RectangleShape2D_ttyyp")
+one_way_collision_margin = 8.0
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=205929140]
+offset_left = -144.0
+offset_top = -24.0
+offset_right = 144.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.25, 0.55, 0.85, 1)
