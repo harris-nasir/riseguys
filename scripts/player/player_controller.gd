@@ -14,7 +14,7 @@ enum STATE {
 	TURNING,
 }
 
-const TILE := 16.0
+const TILE := 96.0
 
 @export_group("Jump")
 @export var jump_height := 3.0 ## tiles, when holding jump
@@ -92,7 +92,7 @@ var facing_direction := 1.0
 var saved_position := Vector2.ZERO
 var can_dive := false
 var is_sprinting := false
-var slide_friction := 0.0 ## set when a slide starts, so every slide lasts slide_duration
+var slide_friction := 0.0
 var grabbed: Grabbable
 
 func _ready() -> void:
@@ -394,7 +394,9 @@ func can_wall_slide() -> bool:
 
 
 func get_grab_target() -> Grabbable:
-	return grab_ray_cast.get_collider() as Grabbable
+	var target := grab_ray_cast.get_collider() as Grabbable
+	# only grab things resting on the floor
+	return target if target and target.is_on_floor() else null
 
 
 func release_grab() -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfd3kcl4sx54m"
-path="res://.godot/imported/cinematic bg.png-a1747a67991400e1654d584f8fd4973b.ctex"
+uid="uid://d3p5i8quleaq4"
+path="res://.godot/imported/rise_guys_logo.png-33f459e18321a7db320912d50a30c97a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/cinematic bg.png"
-dest_files=["res://.godot/imported/cinematic bg.png-a1747a67991400e1654d584f8fd4973b.ctex"]
+source_file="res://art/ui/rise_guys_logo.png"
+dest_files=["res://.godot/imported/rise_guys_logo.png-33f459e18321a7db320912d50a30c97a.ctex"]
 
 [params]
 

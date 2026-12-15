@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3p5i8quleaq4"
-path="res://.godot/imported/Rise Guys Logo.png-6f71c88099b0e8cf8cd9ecbeeb9b991b.ctex"
+uid="uid://d1e22jrnvhs2m"
+path="res://.godot/imported/intro_art_1.png-36554540610d8673966f6aee0dcdbe19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/Rise Guys Logo.png"
-dest_files=["res://.godot/imported/Rise Guys Logo.png-6f71c88099b0e8cf8cd9ecbeeb9b991b.ctex"]
+source_file="res://art/cinematics/intro_art_1.png"
+dest_files=["res://.godot/imported/intro_art_1.png-36554540610d8673966f6aee0dcdbe19.ctex"]
 
 [params]
 

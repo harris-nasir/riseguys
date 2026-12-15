@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://b5clmwnqwmlpv"
-path="res://.godot/imported/TitanOne-Regular.ttf-23b922d344d65274cc32a6c8f5e16275.fontdata"
+path="res://.godot/imported/titan_one_regular.ttf-131fe766554a31b2922265858ef20214.fontdata"
 
 [deps]
 
-source_file="res://fonts/TitanOne-Regular.ttf"
-dest_files=["res://.godot/imported/TitanOne-Regular.ttf-23b922d344d65274cc32a6c8f5e16275.fontdata"]
+source_file="res://fonts/titan_one_regular.ttf"
+dest_files=["res://.godot/imported/titan_one_regular.ttf-131fe766554a31b2922265858ef20214.fontdata"]
 
 [params]
 

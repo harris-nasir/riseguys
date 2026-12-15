@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcc3inhv8gdqh"
-path="res://.godot/imported/intro art 3.png-a186cac079ec6cdae82550d17b4517ba.ctex"
+uid="uid://b54bm0rdqdos1"
+path="res://.godot/imported/intro_art_4.png-bab2303bc8ee8fc374a81c073cb8aff7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cinematic/intro art 3.png"
-dest_files=["res://.godot/imported/intro art 3.png-a186cac079ec6cdae82550d17b4517ba.ctex"]
+source_file="res://art/cinematics/intro_art_4.png"
+dest_files=["res://.godot/imported/intro_art_4.png-bab2303bc8ee8fc374a81c073cb8aff7.ctex"]
 
 [params]
 

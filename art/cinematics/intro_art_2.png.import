@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wmchpdvxupdy"
-path="res://.godot/imported/intro art 2.png-feb7c7ea5e58806921a7cb1f9e269d2a.ctex"
+path="res://.godot/imported/intro_art_2.png-f453effbfecbee0d886a8ea980da3bc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cinematic/intro art 2.png"
-dest_files=["res://.godot/imported/intro art 2.png-feb7c7ea5e58806921a7cb1f9e269d2a.ctex"]
+source_file="res://art/cinematics/intro_art_2.png"
+dest_files=["res://.godot/imported/intro_art_2.png-f453effbfecbee0d886a8ea980da3bc3.ctex"]
 
 [params]
 
