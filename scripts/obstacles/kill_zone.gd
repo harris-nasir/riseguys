@@ -1,0 +1,35 @@
+@tool
+class_name KillZone
+extends Area2D
+
+const TILE := 96.0
+
+@export var enabled := true
+@export_range(1, 500, 1, "suffix:tiles") var width := 4:
+	set(value):
+		width = value
+		resize()
+@export_range(1, 100, 1, "suffix:tiles") var height := 1:
+	set(value):
+		height = value
+		resize()
+
+@onready var collider: CollisionShape2D = $Collider
+
+
+func _ready() -> void:
+	collider.shape = collider.shape.duplicate()
+	resize()
+	if not Engine.is_editor_hint():
+		body_entered.connect(on_body_entered)
+
+
+func on_body_entered(body: Node2D) -> void:
+	if enabled and body.has_method("die"):
+		body.die()
+
+
+func resize() -> void:
+	if not is_node_ready():
+		return
+	collider.shape.size = Vector2(width, height) * TILE

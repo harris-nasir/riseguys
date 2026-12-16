@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 
 
 func on_body_entered(body: Node2D) -> void:
-	if enabled and state == STATE.IDLE and body is CharacterBody2D:
+	if enabled and state == STATE.IDLE and (body is PlayerCharacter or body is Grabbable):
 		timer = shake_time
 		state = STATE.SHAKING
 
@@ -88,7 +88,7 @@ func is_start_clear() -> bool:
 	query.transform = global_transform
 	query.exclude = [get_rid()]
 	for hit in get_world_2d().direct_space_state.intersect_shape(query):
-		if hit.collider is CharacterBody2D:
+		if hit.collider is PlayerCharacter or hit.collider is Grabbable:
 			return false
 	return true
 

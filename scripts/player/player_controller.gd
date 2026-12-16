@@ -1,3 +1,4 @@
+class_name PlayerCharacter 
 extends CharacterBody2D
 
 var FootstepTimer = 0
@@ -14,9 +15,11 @@ enum STATE {
 	SLIDE,
 	GRAB,
 	TURNING,
+	DEAD,
 }
 
 const TILE := 96.0
+const DEATH_TIME := 1.0 ## seconds frozen before the level restarts
 
 @export_group("Jump")
 @export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var jump_height := 3.0 ## when holding jump
@@ -184,6 +187,13 @@ func switch_state(to_state: STATE) -> void:
 		
 		STATE.TURNING:
 			set_facing_direction(-facing_direction)
+		
+		STATE.DEAD:
+			velocity = Vector2.ZERO
+			is_sprinting = false
+			animated_sprite.pause()
+			# swap for a checkpoint respawn with RESPAWN state
+			get_tree().create_timer(DEATH_TIME).timeout.connect(get_tree().reload_current_scene)
 
 
 func process_state(delta: float) -> void:
@@ -308,7 +318,9 @@ func process_state(delta: float) -> void:
 		STATE.GRAB:
 			velocity.x = move_toward(velocity.x, get_input_direction() * grab_velocity, walk_acceleration * delta)
 			# whoever is in front (crate when pushing, player when pulling) stops both if it would hit something
-			var leader: CharacterBody2D = grabbed if velocity.x * facing_direction > 0 else self
+			var leader: CharacterBody2D = self # player or crate
+			if velocity.x * facing_direction > 0:
+				leader = grabbed
 			if leader.test_move(leader.global_transform, Vector2(velocity.x * delta, 0)):
 				velocity.x = 0
 			grabbed.velocity = Vector2(velocity.x, 0)
@@ -321,7 +333,7 @@ func process_state(delta: float) -> void:
 			if not velocity.x:
 				animated_sprite.pause()
 			
-			if not Input.is_action_pressed("grab") or not grabbed.is_grounded():
+			if not Input.is_action_pressed("grab") or not grabbed.is_held or not grabbed.is_grounded():
 				switch_state(STATE.FLOOR)
 			elif not is_on_floor():
 				switch_state(STATE.FALL)
@@ -340,6 +352,9 @@ func process_state(delta: float) -> void:
 				animated_sprite.play("flip") 
 				is_sprinting = false
 				switch_state(STATE.JUMP)
+		
+		STATE.DEAD:
+			pass
 
 
 func handle_movement(input_direction: float = 0, horizontal_velocity: float = walk_velocity, step: float = walk_acceleration * get_physics_process_delta_time()) -> void:
@@ -400,6 +415,7 @@ func can_wall_slide() -> bool:
 
 
 func get_grab_target() -> Grabbable:
+	grab_ray_cast.force_raycast_update() # otherwise it can still see a crate that just teleported away
 	var target := grab_ray_cast.get_collider() as Grabbable
 	# only grab things resting on the floor
 	return target if target and target.is_on_floor() else null
@@ -409,6 +425,12 @@ func release_grab() -> void:
 	if is_instance_valid(grabbed):
 		grabbed.is_held = false
 	grabbed = null
+
+
+## called by kill zones
+func die() -> void:
+	if active_state != STATE.DEAD:
+		switch_state(STATE.DEAD)
 
 
 func get_input_direction() -> float:
