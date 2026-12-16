@@ -14,7 +14,7 @@ const HEIGHT := 0.5 ## tiles
 	set(value):
 		one_way = value
 		resize()
-@export var move_to := Vector2(4, 0): ## end position relative from where its placed
+@export_custom(PROPERTY_HINT_NONE, "suffix:tiles") var move_to := Vector2(4, 0): ## end position relative from where its placed
 	set(value):
 		move_to = value
 		queue_redraw()

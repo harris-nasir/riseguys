@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://e6ddqvfauo26"]
+
+[ext_resource type="Script" uid="uid://dvp6noelhg7s4" path="res://scripts/obstacles/falling_tile.gd" id="1_j2krs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2krs"]
+size = Vector2(192, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2v2oj"]
+size = Vector2(192, 8)
+
+[node name="FallingTile" type="AnimatableBody2D" unique_id=415856020]
+script = ExtResource("1_j2krs")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1875367615]
+shape = SubResource("RectangleShape2D_j2krs")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=1415957481]
+offset_left = -96.0
+offset_top = -24.0
+offset_right = 96.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.85, 0.55, 0.2, 1)
+
+[node name="Sensor" type="Area2D" parent="." unique_id=1453856362]
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Sensor" unique_id=64844904]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_2v2oj")
