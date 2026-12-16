@@ -15,6 +15,7 @@ enum STATE {
 	SLIDE,
 	GRAB,
 	TURNING,
+	KNOCKBACK,
 	DEAD,
 }
 
@@ -47,6 +48,9 @@ const DEATH_TIME := 1.0 ## seconds frozen before the level restarts
 
 @export_group("Slide", "slide")
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var slide_duration := 0.5
+
+@export_group("Knockback", "knockback")
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var knockback_stun := 0.4 ## no control after getting hit
 
 var jump_deceleration: float:
 	get: return 2.0 * jump_height * TILE / pow(jump_time_to_apex, 2)
@@ -99,6 +103,7 @@ var can_dive := false
 var is_sprinting := false
 var slide_friction := 0.0
 var grabbed: Grabbable
+var stun_left := 0.0
 
 func _ready() -> void:
 	switch_state(active_state)
@@ -187,6 +192,11 @@ func switch_state(to_state: STATE) -> void:
 		
 		STATE.TURNING:
 			set_facing_direction(-facing_direction)
+		
+		STATE.KNOCKBACK:
+			animated_sprite.play("fall")
+			is_sprinting = false
+			stun_left = knockback_stun
 		
 		STATE.DEAD:
 			velocity = Vector2.ZERO
@@ -353,6 +363,12 @@ func process_state(delta: float) -> void:
 				is_sprinting = false
 				switch_state(STATE.JUMP)
 		
+		STATE.KNOCKBACK:
+			velocity.y = move_toward(velocity.y, fall_velocity, fall_gravity * delta)
+			stun_left -= delta
+			if stun_left <= 0:
+				switch_state(STATE.FLOOR if is_on_floor() else STATE.FALL)
+		
 		STATE.DEAD:
 			pass
 
@@ -425,6 +441,14 @@ func release_grab() -> void:
 	if is_instance_valid(grabbed):
 		grabbed.is_held = false
 	grabbed = null
+
+
+## called by hazards, push is a velocity in px/s
+func knockback(push: Vector2) -> void:
+	if active_state == STATE.DEAD:
+		return
+	velocity = push
+	switch_state(STATE.KNOCKBACK) # also restarts the stun when hit again
 
 
 ## called by kill zones

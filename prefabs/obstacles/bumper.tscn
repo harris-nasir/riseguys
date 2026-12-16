@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dvvbyxj1w0ec0"]
+
+[ext_resource type="Script" uid="uid://p2ci24ysf8lp" path="res://scripts/obstacles/bumper.gd" id="1_s4dxv"]
+[ext_resource type="Script" uid="uid://dcwm0es6coh16" path="res://scripts/obstacles/hazard.gd" id="2_u3e1m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4dxv"]
+radius = 72.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u3e1m"]
+radius = 80.0
+
+[node name="Bumper" type="StaticBody2D" unique_id=1896766382]
+script = ExtResource("1_s4dxv")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1834797126]
+shape = SubResource("CircleShape2D_s4dxv")
+
+[node name="Hazard" type="Area2D" parent="." unique_id=1772866342]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_u3e1m")
+
+[node name="Shape" type="CollisionShape2D" parent="Hazard" unique_id=1897875314]
+shape = SubResource("CircleShape2D_u3e1m")
