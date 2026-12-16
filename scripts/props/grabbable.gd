@@ -7,6 +7,11 @@ extends CharacterBody2D
 var is_held := false
 
 
+## floor within snap distance, steadier than is_on_floor() which flickers when squeezed against things
+func is_grounded() -> bool:
+	return is_on_floor() or test_move(global_transform, Vector2.DOWN * floor_snap_length)
+
+
 func _physics_process(delta: float) -> void:
 	if is_held:
 		return

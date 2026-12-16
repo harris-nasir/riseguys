@@ -180,9 +180,6 @@ func switch_state(to_state: STATE) -> void:
 			grabbed = get_grab_target()
 			velocity = Vector2.ZERO
 			is_sprinting = false
-			# both move together, so they ignore each other while held
-			add_collision_exception_with(grabbed)
-			grabbed.add_collision_exception_with(self)
 			grabbed.is_held = true
 		
 		STATE.TURNING:
@@ -310,9 +307,9 @@ func process_state(delta: float) -> void:
 		
 		STATE.GRAB:
 			velocity.x = move_toward(velocity.x, get_input_direction() * grab_velocity, walk_acceleration * delta)
-			# if either one would hit something, neither moves
-			var step := Vector2(velocity.x * delta, 0)
-			if test_move(global_transform, step) or grabbed.test_move(grabbed.global_transform, step):
+			# whoever is in front (crate when pushing, player when pulling) stops both if it would hit something
+			var leader: CharacterBody2D = grabbed if velocity.x * facing_direction > 0 else self
+			if leader.test_move(leader.global_transform, Vector2(velocity.x * delta, 0)):
 				velocity.x = 0
 			grabbed.velocity = Vector2(velocity.x, 0)
 			grabbed.move_and_slide()
@@ -324,7 +321,7 @@ func process_state(delta: float) -> void:
 			if not velocity.x:
 				animated_sprite.pause()
 			
-			if not Input.is_action_pressed("grab") or not grabbed.is_on_floor():
+			if not Input.is_action_pressed("grab") or not grabbed.is_grounded():
 				switch_state(STATE.FLOOR)
 			elif not is_on_floor():
 				switch_state(STATE.FALL)
@@ -410,8 +407,6 @@ func get_grab_target() -> Grabbable:
 
 func release_grab() -> void:
 	if is_instance_valid(grabbed):
-		remove_collision_exception_with(grabbed)
-		grabbed.remove_collision_exception_with(self)
 		grabbed.is_held = false
 	grabbed = null
 
