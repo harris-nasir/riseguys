@@ -535,6 +535,7 @@ position = Vector2(0, -18)
 target_position = Vector2(48, 0)
 
 [node name="GrabRayCast" type="RayCast2D" parent="Pivot" unique_id=1897540588]
+unique_name_in_owner = true
 target_position = Vector2(48, 0)
 
 [node name="CameraOffset" type="Node2D" parent="." unique_id=54192511]
@@ -546,7 +547,8 @@ limit_enabled = false
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
-drag_top_margin = 0.7
+drag_top_margin = 0.6
+drag_bottom_margin = 0.03
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=1242008498]
 unique_name_in_owner = true

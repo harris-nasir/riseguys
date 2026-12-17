@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cpe2p7erci6f1"]
+
+[ext_resource type="Script" uid="uid://dvl8qd1scrsaj" path="res://scripts/obstacles/pusher.gd" id="1_0tkyw"]
+[ext_resource type="Script" uid="uid://dcwm0es6coh16" path="res://scripts/obstacles/hazard.gd" id="2_gnxhy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tkyw"]
+size = Vector2(192, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnxhy"]
+size = Vector2(8, 96)
+
+[node name="Pusher" type="AnimatableBody2D" unique_id=1227884531]
+script = ExtResource("1_0tkyw")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=812083890]
+shape = SubResource("RectangleShape2D_0tkyw")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=1180134822]
+show_behind_parent = true
+offset_left = -96.0
+offset_top = -48.0
+offset_right = 96.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.8, 0.7, 0.25, 1)
+
+[node name="Hazard" type="Area2D" parent="." unique_id=1876768895]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_gnxhy")
+
+[node name="Shape" type="CollisionShape2D" parent="Hazard" unique_id=1412324300]
+position = Vector2(-100, 0)
+shape = SubResource("RectangleShape2D_gnxhy")

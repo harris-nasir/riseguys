@@ -5,12 +5,14 @@ extends StaticBody2D
 ## round and solid, knocks the player away from its center on touch
 ## crates just bump into it
 
-const TILE := 96.0
+const TILE := Grid.TILE
 const REACH := 8.0 ## px the hazard sticks out past the body, so it hits before the player is stopped
 
 @export var enabled := true:
 	set(value):
 		enabled = value
+		if is_node_ready() and not Engine.is_editor_hint():
+			hazard.enabled = value
 		queue_redraw()
 @export_range(0.25, 10, 0.25, "suffix:tiles") var radius := 0.75:
 	set(value):

@@ -2,7 +2,7 @@
 class_name Conveyor
 extends StaticBody2D
 
-const TILE := 96.0
+const TILE := Grid.TILE
 const HEIGHT := 1.0 ## tiles
 const ARROW_GAP := 0.5 ## tiles between arrows
 
@@ -19,10 +19,10 @@ const ARROW_GAP := 0.5 ## tiles between arrows
 		speed = value
 		update_velocity()
 
+var scroll := 0.0 ## tiles, moves the arrows
+
 @onready var collider: CollisionShape2D = $Collider
 @onready var placeholder: ColorRect = $Placeholder
-
-var scroll := 0.0 ## tiles, moves the arrows
 
 
 func _ready() -> void:
@@ -62,5 +62,6 @@ func _draw() -> void:
 	var x := -half.x + arrow + scroll * TILE
 	while x < half.x - arrow: # keep arrows inside the belt
 		var tip := Vector2(x + arrow * direction, -half.y + arrow * 1.5)
-		draw_polyline([tip + Vector2(-arrow * direction, -arrow), tip, tip + Vector2(-arrow * direction, arrow)], Color(1, 1, 1, 0.6), 4.0)
+		var back := Vector2(-arrow * direction, 0)
+		draw_polyline([tip + back + Vector2(0, -arrow), tip, tip + back + Vector2(0, arrow)], Color(1, 1, 1, 0.6), 4.0)
 		x += ARROW_GAP * TILE

@@ -12,6 +12,14 @@ func _ready() -> void:
 	start_position = global_position
 
 
+func _physics_process(delta: float) -> void:
+	if is_held:
+		return
+	velocity.x = 0
+	velocity += get_gravity() * delta
+	move_and_slide()
+
+
 ## called by kill zones, goes back to where it was placed so a lost crate can't block a puzzle
 func die() -> void:
 	is_held = false # the player lets go of it
@@ -23,12 +31,3 @@ func die() -> void:
 ## floor within snap distance, steadier than is_on_floor() which flickers when squeezed against things
 func is_grounded() -> bool:
 	return is_on_floor() or test_move(global_transform, Vector2.DOWN * floor_snap_length)
-
-
-func _physics_process(delta: float) -> void:
-	if is_held:
-		return
-	
-	velocity.x = 0
-	velocity += get_gravity() * delta
-	move_and_slide()

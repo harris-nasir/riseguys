@@ -2,7 +2,7 @@
 class_name KillZone
 extends Area2D
 
-const TILE := 96.0
+const TILE := Grid.TILE
 
 @export var enabled := true
 @export_range(1, 500, 1, "suffix:tiles") var width := 4:
@@ -21,10 +21,10 @@ func _ready() -> void:
 	collider.shape = collider.shape.duplicate()
 	resize()
 	if not Engine.is_editor_hint():
-		body_entered.connect(on_body_entered)
+		body_entered.connect(_on_body_entered)
 
 
-func on_body_entered(body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
 	if enabled and body.has_method("die"):
 		body.die()
 
