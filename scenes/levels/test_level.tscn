@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cpe2p7erci6f1" path="res://prefabs/obstacles/pusher.tscn" id="10_2mu0v"]
 [ext_resource type="PackedScene" uid="uid://cfs0cnyujig6e" path="res://prefabs/obstacles/jump_pad.tscn" id="11_jmx14"]
 [ext_resource type="PackedScene" uid="uid://csoxifh1vvq5o" path="res://prefabs/obstacles/pendulum.tscn" id="12_eaa0b"]
+[ext_resource type="PackedScene" uid="uid://dsuv0und2v60y" path="res://prefabs/obstacles/checkpoint.tscn" id="13_a5rnb"]
 
 [node name="MovementTest" type="Node2D" unique_id=1692643384]
 
@@ -176,6 +177,24 @@ mode = 0
 swing_angle = 70.0
 period = 3.0
 time_offset = 0.75
+
+[node name="Checkpoint1" parent="Obstacles" unique_id=946046666 instance=ExtResource("13_a5rnb")]
+position = Vector2(20592, 2496)
+
+[node name="Checkpoint2" parent="Obstacles" unique_id=1910983621 instance=ExtResource("13_a5rnb")]
+position = Vector2(22320, 2496)
+
+[node name="Checkpoint3" parent="Obstacles" unique_id=1770901990 instance=ExtResource("13_a5rnb")]
+position = Vector2(24432, 2496)
+
+[node name="Checkpoint4" parent="Obstacles" unique_id=1982991227 instance=ExtResource("13_a5rnb")]
+position = Vector2(27504, 2496)
+
+[node name="Checkpoint5" parent="Obstacles" unique_id=629707834 instance=ExtResource("13_a5rnb")]
+position = Vector2(31920, 2496)
+
+[node name="Checkpoint6" parent="Obstacles" unique_id=1197140812 instance=ExtResource("13_a5rnb")]
+position = Vector2(35760, 2496)
 
 [node name="Crate2" parent="." unique_id=1021590597 instance=ExtResource("3_fr1um")]
 position = Vector2(16080, 2448)

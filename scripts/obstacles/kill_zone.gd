@@ -33,3 +33,11 @@ func resize() -> void:
 	if not is_node_ready():
 		return
 	collider.shape.size = Vector2(width, height) * TILE
+	queue_redraw()
+
+
+func _draw() -> void:
+	if Engine.is_editor_hint() or not OS.is_debug_build() or not is_node_ready():
+		return
+	var size: Vector2 = collider.shape.size
+	draw_rect(Rect2(collider.position - size / 2.0, size), collider.debug_color)

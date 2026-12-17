@@ -18,10 +18,12 @@ enum State {
 	KNOCKBACK,
 	HANG,
 	DEAD,
+	RESPAWN,
 }
 
 const TILE := Grid.TILE
-const DEATH_TIME := 1.0 ## seconds frozen before the level restarts
+const DEATH_TIME := 1.0 ## seconds frozen before respawning
+const RESPAWN_TIME := 0.3 ## seconds fading back in before the player can move
 const HANG_OFFSET := 56.0 ## px from the grab point down to the player's center
 const GROUND_STATES: Array[State] = [State.FLOOR, State.SLIDE, State.TURNING] ## walking off from these gives coyote time
 
@@ -94,13 +96,16 @@ var can_dive := false
 var is_sprinting := false
 var wall_jump_start := Vector2.ZERO
 var slide_friction := 0.0
-var stun_left := 0.0
+var state_timer := 0.0 ## counts down in KNOCKBACK, DEAD and RESPAWN
 var grabbed: Grabbable
 var grab_surface: GrabSurface
+var checkpoint: Checkpoint ## set by Checkpoint, null means respawn where the level started
+var spawn_position: Vector2
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
 @onready var player_collider: CollisionShape2D = %PlayerCollider
 @onready var pivot: Node2D = %Pivot
+@onready var camera: Camera2D = $CameraOffset/Camera2D
 @onready var coyote_timer: Timer = %CoyoteTimer
 @onready var jump_buffer: Timer = %JumpBuffer
 @onready var ledge_climb_ray_cast: RayCast2D = %LedgeClimbRayCast
@@ -111,6 +116,7 @@ var grab_surface: GrabSurface
 
 
 func _ready() -> void:
+	spawn_position = global_position
 	switch_state(active_state)
 	ledge_climb_ray_cast.add_exception(self)
 	grab_ray_cast.add_exception(self)
@@ -208,7 +214,7 @@ func switch_state(to_state: State) -> void:
 		State.KNOCKBACK:
 			animated_sprite.play("fall")
 			is_sprinting = false
-			stun_left = knockback_stun
+			state_timer = knockback_stun
 
 		State.HANG:
 			animated_sprite.play("ledge_climb") # TODO: need a hang animation
@@ -220,8 +226,20 @@ func switch_state(to_state: State) -> void:
 			velocity = Vector2.ZERO
 			is_sprinting = false
 			animated_sprite.pause()
-			# TODO: swap for a checkpoint respawn with RESPAWN state
-			get_tree().create_timer(DEATH_TIME).timeout.connect(get_tree().reload_current_scene)
+			state_timer = DEATH_TIME
+
+		State.RESPAWN:
+			global_position = respawn_position()
+			velocity = Vector2.ZERO
+			grab_surface = null
+			coyote_timer.stop()
+			jump_buffer.stop()
+			reset_physics_interpolation()
+			camera.reset_smoothing() # snap there instead of panning across the level
+			animated_sprite.play("idle")
+			animated_sprite.modulate.a = 0.0
+			create_tween().tween_property(animated_sprite, "modulate:a", 1.0, RESPAWN_TIME)
+			state_timer = RESPAWN_TIME
 
 
 ## runs every physics frame for the current state
@@ -238,6 +256,8 @@ func process_state(delta: float) -> void:
 		State.TURNING: process_turning_state(delta)
 		State.KNOCKBACK: process_knockback_state(delta)
 		State.HANG: process_hang_state(delta)
+		State.DEAD: process_dead_state(delta)
+		State.RESPAWN: process_respawn_state(delta)
 
 
 func process_fall_state(delta: float) -> void:
@@ -399,8 +419,8 @@ func process_turning_state(delta: float) -> void:
 
 func process_knockback_state(delta: float) -> void:
 	apply_gravity(delta)
-	stun_left -= delta
-	if stun_left <= 0:
+	state_timer -= delta
+	if state_timer <= 0:
 		switch_state(State.FLOOR if is_on_floor() else State.FALL)
 
 
@@ -413,6 +433,18 @@ func process_hang_state(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = minf(velocity.y, 0.0) + ledge_jump_velocity
 		let_go()
+
+
+func process_dead_state(delta: float) -> void:
+	state_timer -= delta
+	if state_timer <= 0:
+		switch_state(State.RESPAWN)
+
+
+func process_respawn_state(delta: float) -> void:
+	state_timer -= delta
+	if state_timer <= 0:
+		switch_state(State.FALL)
 
 #endregion
 
@@ -534,6 +566,18 @@ func let_go() -> void:
 #endregion
 
 
+#region Respawn
+
+## standing at the checkpoint's foot, or back where the level started
+func respawn_position() -> Vector2:
+	if not is_instance_valid(checkpoint):
+		return spawn_position
+	var feet := (player_collider.shape as CapsuleShape2D).height / 2.0
+	return checkpoint.global_position + Vector2.UP * (feet + 1.0)
+
+#endregion
+
+
 #region Called by Obstacles
 
 ## push is in px/s, a negative stun uses knockback_stun
@@ -543,7 +587,7 @@ func knockback(push: Vector2, stun := -1.0) -> void:
 	velocity = push
 	switch_state(State.KNOCKBACK) # also restarts the stun when hit again
 	if stun >= 0.0:
-		stun_left = stun
+		state_timer = stun
 
 
 func die() -> void:
