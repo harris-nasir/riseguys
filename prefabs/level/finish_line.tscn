@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bkbxjudbtlu7q"]
+
+[ext_resource type="Script" uid="uid://ccdpq337fwaff" path="res://scripts/level/finish_line.gd" id="1_r2fxx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nj4rp"]
+
+[node name="FinishLine" type="Area2D" unique_id=653559746]
+z_index = -1
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_r2fxx")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=552409055]
+shape = SubResource("RectangleShape2D_nj4rp")
+debug_color = Color(1, 1, 1, 0.3)
+
+[node name="Banner" type="CanvasLayer" parent="." unique_id=891727508]
+layer = 10
+visible = false
+
+[node name="QualifiedLabel" type="Label" parent="Banner" unique_id=692056275]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.84705883, 0.2901961, 1)
+theme_override_colors/font_outline_color = Color(0.8980392, 0.08235294, 0.47843137, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 160
+text = "QUALIFIED!"
+horizontal_alignment = 1
+vertical_alignment = 1

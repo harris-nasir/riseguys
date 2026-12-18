@@ -1,0 +1,40 @@
+HOW TO MAKE A LEVEL
+===================
+
+Setup
+[ ] Right-click level_template.tscn in this folder > New Inherited Scene
+[ ] Save it in day/ or night/ with its level number first, example "day/2_conveyor_chaos.tscn"
+	- the number is its place in the game, the rest becomes its title (Conveyor Chaos)
+	- day and night levels with the same number play day first, then night
+	- anything saved in day/ or night/ shows up in the game by itself, no code needed
+	- a name without a number at the start is skipped (Godot prints a warning)
+[ ] Don't edit level_template.tscn itself, every level inherits from it
+
+Course
+[ ] Select TileMapLayer > TileMap panel at the bottom > Terrains tab
+[ ] Paint with the terrain brush, edges join up on their own
+[ ] Repaint or erase the starter platforms however you like
+[ ] Everything is on a 96px grid, sizes in the inspector are in tiles
+
+Obstacles and props
+[ ] Drag obstacles from prefabs/obstacles into the Obstacles node
+[ ] Drag crates from prefabs/props into the Props node
+[ ] Tweak them in the inspector, units are shown next to each value (tiles, tiles/s, s)
+    and the trickier settings explain themselves when you hover them
+[ ] Never edit the prefab files themselves, that changes every level
+
+Start, falls and finish (prefabs/level)
+[ ] Move PlayerController to where the level starts
+[ ] Stretch the KillZone under every pit the player can fall into, add more if needed
+[ ] Add Checkpoints along the way, the player respawns at the last one touched
+[ ] Move FinishLine to the end of the course
+
+Music
+[ ] Select Music and pick an event in the inspector
+
+Test
+[ ] Debug > tick Visible Collision Shapes to see kill zones (red) and checkpoints (green)
+[ ] F6 runs the level you have open
+[ ] Play it start to finish: every gap is jumpable, every pit has a kill zone,
+    every checkpoint respawns you somewhere safe, the finish shows QUALIFIED!
+[ ] Run the whole game (F5) and check it shows up in the level selector in the right place

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b5ig8fkwnchd6"]
+
+[ext_resource type="Script" uid="uid://dksd45r0ykp2g" path="res://scripts/obstacles/spinning_bar.gd" id="1_evw6f"]
+[ext_resource type="Script" uid="uid://dcwm0es6coh16" path="res://scripts/obstacles/hazard.gd" id="2_lgbpi"]
+
+[node name="SpinningBar" type="Node2D" unique_id=1237373261]
+script = ExtResource("1_evw6f")
+
+[node name="Hazard" type="Area2D" parent="." unique_id=1434949611]
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_lgbpi")

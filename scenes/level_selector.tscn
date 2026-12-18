@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://bydj0rwov15ds"]
+
+[ext_resource type="Script" uid="uid://bl7s35qgn6bgo" path="res://scripts/level_selector.gd" id="1_8ixoo"]
+
+[sub_resource type="Gradient" id="Gradient_k3883"]
+offsets = PackedFloat32Array(0, 0.40465117, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9560706, 0.95607084, 3.080368e-06, 1, 1, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7gwn2"]
+gradient = SubResource("Gradient_k3883")
+width = 1280
+height = 720
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vwle4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="LevelSelector" type="CanvasLayer" unique_id=1836787700]
+
+[node name="LevelSelectorControl" type="Control" parent="." unique_id=1613244298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ixoo")
+
+[node name="Background" type="TextureRect" parent="LevelSelectorControl" unique_id=1335522761]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_7gwn2")
+expand_mode = 1
+
+[node name="TitleBar" type="ColorRect" parent="LevelSelectorControl" unique_id=1381605654]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 180.0
+grow_horizontal = 2
+color = Color(0.16862746, 0.16862746, 0.16862746, 0.9529412)
+
+[node name="TitleLabel" type="Label" parent="LevelSelectorControl/TitleBar" unique_id=933499795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "The Next Level Is..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelButton" type="Button" parent="LevelSelectorControl" unique_id=879377816]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -336.0
+offset_right = 640.0
+offset_bottom = 412.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 96
+
+[node name="BackButton" type="Button" parent="LevelSelectorControl" unique_id=984655144]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 57.0
+offset_top = -81.0
+offset_right = 137.0
+offset_bottom = -34.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_vwle4")
+text = "Menu"
+
+[node name="LeftButton" type="Button" parent="LevelSelectorControl" unique_id=1332942001]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 104.0
+offset_top = -54.0
+offset_right = 239.0
+offset_bottom = -7.0
+grow_vertical = 2
+scale = Vector2(1.0706699, 4.409476)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vwle4")
+text = "Left Arrow"
+
+[node name="RightButton" type="Button" parent="LevelSelectorControl" unique_id=858643688]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -66.0
+offset_right = -87.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.0706699, 4.409476)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vwle4")
+text = "Right Arrow
+"
+
+[node name="LevelTitleLabel" type="Label" parent="LevelSelectorControl" unique_id=2061599664]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -77.0
+offset_right = 150.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Level Title"
+horizontal_alignment = 1
+
+[node name="DayNightIndicator" type="Sprite2D" parent="LevelSelectorControl" unique_id=441740690]
+position = Vector2(1050, 1021)
+scale = Vector2(0.75, 0.75)
+
+[connection signal="pressed" from="LevelSelectorControl/LevelButton" to="LevelSelectorControl" method="_on_level_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/BackButton" to="LevelSelectorControl" method="_on_back_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/LeftButton" to="LevelSelectorControl" method="_on_left_button_pressed"]
+[connection signal="pressed" from="LevelSelectorControl/RightButton" to="LevelSelectorControl" method="_on_right_button_pressed"]

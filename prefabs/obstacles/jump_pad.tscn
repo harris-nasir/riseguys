@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cfs0cnyujig6e"]
+
+[ext_resource type="Script" uid="uid://bmqv7vh4b887e" path="res://scripts/obstacles/jump_pad.gd" id="1_vgs5u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgs5u"]
+size = Vector2(192, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t25rv"]
+size = Vector2(192, 8)
+
+[node name="JumpPad" type="StaticBody2D" unique_id=1161131580]
+script = ExtResource("1_vgs5u")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1561719679]
+shape = SubResource("RectangleShape2D_vgs5u")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=2040139209]
+show_behind_parent = true
+offset_left = -96.0
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.3, 0.85, 0.4, 1)
+
+[node name="Sensor" type="Area2D" parent="." unique_id=1667505754]
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Sensor" unique_id=1775445727]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_t25rv")

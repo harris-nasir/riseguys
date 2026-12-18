@@ -5,21 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d00bx5qr8o5et" path="res://art/ui/indizu_logo.png" id="3_msbhf"]
 [ext_resource type="Script" uid="uid://my2o72gcqfhq" path="res://scripts/parallax_logo.gd" id="5_qsym1"]
 [ext_resource type="Texture2D" uid="uid://d3p5i8quleaq4" path="res://art/ui/rise_guys_logo.png" id="6_6bge2"]
-
-[sub_resource type="Animation" id="Animation_1igrg"]
-resource_name = "Black To Brighter"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:self_modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(0.29730177, 1),
-"update": 0,
-"values": [Color(0.3770153, 0.2675579, 0, 1), Color(1, 1, 1, 1)]
-}
+[ext_resource type="PackedScene" uid="uid://bydj0rwov15ds" path="res://scenes/level_selector.tscn" id="6_g3eks"]
 
 [sub_resource type="Animation" id="Animation_v0s1l"]
 length = 0.001
@@ -36,38 +22,25 @@ tracks/0/keys = {
 "values": [Color(0.3770153, 0.2675579, 0, 1)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5qkn8"]
-_data = {
-&"Black To Brighter": SubResource("Animation_1igrg"),
-&"RESET": SubResource("Animation_v0s1l")
-}
-
-[sub_resource type="Animation" id="Animation_xucoo"]
-resource_name = "Fade"
-length = 4.0
+[sub_resource type="Animation" id="Animation_1igrg"]
+resource_name = "brighten"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath(".:self_modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.29730177, 1),
 "update": 0,
-"values": [Vector2(0.88666666, 0.88666666), Vector2(1.2366666, 1.2366666)]
+"values": [Color(0.3770153, 0.2675579, 0, 1), Color(1, 1, 1, 1)]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2, 4),
-"transitions": PackedFloat32Array(0.19614613, 5.278033, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5qkn8"]
+_data = {
+&"RESET": SubResource("Animation_v0s1l"),
+&"brighten": SubResource("Animation_1igrg")
 }
 
 [sub_resource type="Animation" id="Animation_ktlje"]
@@ -97,10 +70,38 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_xucoo"]
+resource_name = "fade"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.88666666, 0.88666666), Vector2(1.2366666, 1.2366666)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(0.19614613, 5.278033, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mnkgh"]
 _data = {
-&"Fade": SubResource("Animation_xucoo"),
-&"RESET": SubResource("Animation_ktlje")
+&"RESET": SubResource("Animation_ktlje"),
+&"fade": SubResource("Animation_xucoo")
 }
 
 [sub_resource type="Animation" id="Animation_elwp8"]
@@ -131,7 +132,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_h06ok"]
-resource_name = "jump in"
+resource_name = "jump_in"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -146,7 +147,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_n8j1b"]
-resource_name = "size out"
+resource_name = "size_out"
 length = 0.36666667
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -176,11 +177,11 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2qy1q"]
 _data = {
 &"RESET": SubResource("Animation_elwp8"),
-&"jump in": SubResource("Animation_h06ok"),
-&"size out": SubResource("Animation_n8j1b")
+&"jump_in": SubResource("Animation_h06ok"),
+&"size_out": SubResource("Animation_n8j1b")
 }
 
-[node name="Control" type="Control" unique_id=570864780]
+[node name="Menu" type="Control" unique_id=570864780]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -189,13 +190,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qsym1")
 
-[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=31336501]
-bank_paths = ["res://fmod_banks/Desktop/Master.bank", "res://fmod_banks/Desktop/Music.bank"]
+[node name="Listener" type="FmodListener2D" parent="." unique_id=141159956]
 
-[node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=141159956]
-
-[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1090464550]
-event_name = "event:/Music/Song 1"
+[node name="Music" type="FmodEventEmitter2D" parent="." unique_id=1090464550]
 event_guid = "{15034df4-60a8-44a6-9025-6900b0b1971b}"
 autoplay = true
 
@@ -205,28 +202,30 @@ position = Vector2(968.3333, 561.6666)
 scale = Vector2(1.6666666, 1.6666666)
 texture = ExtResource("2_12qv6")
 
-[node name="BG color" type="AnimationPlayer" parent="Background" unique_id=1154866068]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=1154866068]
 libraries/ = SubResource("AnimationLibrary_5qkn8")
 
-[node name="logo IG" type="Sprite2D" parent="." unique_id=2071362604]
+[node name="IndizuLogo" type="Sprite2D" parent="." unique_id=2071362604]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(935, 495)
 scale = Vector2(0.88666666, 0.88666666)
 texture = ExtResource("3_msbhf")
 
-[node name="logo IG Fade" type="AnimationPlayer" parent="logo IG" unique_id=489575900]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IndizuLogo" unique_id=489575900]
 libraries/ = SubResource("AnimationLibrary_mnkgh")
 
-[node name="Node 2D" type="Node2D" parent="." unique_id=228705341]
+[node name="ParallaxLogo" type="Node2D" parent="." unique_id=228705341]
 script = ExtResource("5_qsym1")
-intensidad_movimiento = 33.333333333333336
+intensity = 33.333333333333336
 
-[node name="Logo RG" type="Sprite2D" parent="Node 2D" unique_id=1078189798]
+[node name="RiseGuysLogo" type="Sprite2D" parent="ParallaxLogo" unique_id=1078189798]
 position = Vector2(931.6666, -300)
 scale = Vector2(0.66493046, 0.66493046)
 texture = ExtResource("6_6bge2")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Node 2D/Logo RG" unique_id=154958751]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ParallaxLogo/RiseGuysLogo" unique_id=154958751]
 libraries/ = SubResource("AnimationLibrary_2qy1q")
 
-[connection signal="animation_finished" from="logo IG/logo IG Fade" to="." method="_on_logo_ig_fade_animation_finished"]
+[node name="LevelSelector" parent="." unique_id=32558691 instance=ExtResource("6_g3eks")]
+
+[connection signal="animation_finished" from="IndizuLogo/AnimationPlayer" to="." method="_on_indizu_logo_animation_finished"]
