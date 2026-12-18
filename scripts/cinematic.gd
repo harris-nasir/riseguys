@@ -1,91 +1,73 @@
 extends Control
 
-@onready var background: Sprite2D = $Background
-@onready var cinematic_art: Sprite2D = $CinematicArt
-@onready var dialogue_text: RichTextLabel = $DialogueBox/MarginContainer/DialogueText
-@onready var music = $Cinematic1
-@onready var fade_in = $ColorRect/AnimationPlayer
-
-const FIRST_LEVEL := "res://scenes/levels/test_level.tscn" # swap for day 1 when it exists
-
-var slides = [
+const TEXT_SPEED := 35.0 ## characters per second
+const SLIDES: Array[Dictionary] = [
 	{
 		"image": preload("res://art/cinematics/intro_art_1.png"),
-		"text": "Once upon a time, there was a television show called Fallen Stumbles."
+		"text": "Once upon a time, there was a television show called Fallen Stumbles.",
 	},
 	{
 		"image": preload("res://art/cinematics/intro_art_2.png"),
-		"text": "It was a game show full of contests and challenges, where numerous contestants competed for an extraordinary prize: making the winner's dream come true!"
+		"text": "It was a game show full of contests and challenges, where numerous contestants competed for an extraordinary prize: making the winner's dream come true!",
 	},
 	{
 		"image": preload("res://art/cinematics/intro_art_3.png"),
-		"text": "Although the show seemed colorful and fun, behind the scenes, it was a nightmare."
+		"text": "Although the show seemed colorful and fun, behind the scenes, it was a nightmare.",
 	},
 	{
 		"image": preload("res://art/cinematics/intro_art_4.png"),
-		"text": "The contestants suffered in silence. They couldn't escape or quit. Everything was presented as just part of the show."
+		"text": "The contestants suffered in silence. They couldn't escape or quit. Everything was presented as just part of the show.",
 	},
 	{
 		"image": preload("res://art/cinematics/intro_art_5.png"),
-		"text": "However, all hope was not lost... There was one contestant who had grown tired of the abuse in these games."
+		"text": "However, all hope was not lost... There was one contestant who had grown tired of the abuse in these games.",
 	},
 	{
 		"image": preload("res://art/cinematics/intro_art_6.png"),
-		"text": "And so, he planned a new chapter called: REVOLUTION!"
-	}
+		"text": "And so, he planned a new chapter called: REVOLUTION!",
+	},
 ]
 
-
 var current_slide := 0
-var is_typing := false
-var text_speed := 35.0
+var typing: Tween
+
+@onready var cinematic_art: Sprite2D = $CinematicArt
+@onready var dialogue_text: RichTextLabel = $DialogueBox/MarginContainer/DialogueText
+@onready var fade_animation: AnimationPlayer = $FadeRect/AnimationPlayer
 
 
-func _ready():
-	fade_in.play("fade_in_cinematic")
+func _ready() -> void:
+	fade_animation.play("fade_in")
 	show_slide()
 
 
-func show_slide():
-	var slide = slides[current_slide]
-
-	cinematic_art.texture = slide["image"]
-	dialogue_text.text = slide["text"]
-
-	type_text()
-
-
-func type_text():
-	is_typing = true
-	dialogue_text.visible_characters = 0
-
-	var total_characters = dialogue_text.get_total_character_count()
-
-	for i in range(total_characters):
-		if not is_typing:
-			break
-
-		dialogue_text.visible_characters += 1
-		await get_tree().create_timer(1.0 / text_speed).timeout
-
-	is_typing = false
-	dialogue_text.visible_characters = -1
-
-
-func _input(event):
-	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+func _input(event: InputEvent) -> void:
+	var mouse := event as InputEventMouseButton
+	var clicked := mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT
 	if event.is_action_pressed("ui_cancel"):
 		finish() # esc / gamepad back skips the whole cinematic
 	elif clicked or event.is_action_pressed("ui_accept"):
-		if is_typing:
-			is_typing = false
-		elif current_slide < slides.size() - 1:
+		if typing.is_running():
+			typing.kill()
+			dialogue_text.visible_ratio = 1.0
+		elif current_slide < SLIDES.size() - 1:
 			current_slide += 1
 			show_slide()
 		else:
 			finish()
 
 
-func finish():
+func show_slide() -> void:
+	var slide := SLIDES[current_slide]
+	cinematic_art.texture = slide.image
+	dialogue_text.text = slide.text
+	dialogue_text.visible_ratio = 0.0
+	var duration := dialogue_text.get_total_character_count() / TEXT_SPEED
+	typing = create_tween()
+	typing.tween_property(dialogue_text, "visible_ratio", 1.0, duration)
+
+
+func finish() -> void:
 	set_process_input(false)
-	get_tree().change_scene_to_file(FIRST_LEVEL)
+	GameManager.intro_seen = true
+	GameManager.play_level(0)

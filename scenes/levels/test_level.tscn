@@ -6,13 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://c011n8p5y30rw" path="res://prefabs/obstacles/moving_platform.tscn" id="4_v45ci"]
 [ext_resource type="PackedScene" uid="uid://hc05fmmx1qvn" path="res://prefabs/obstacles/conveyor.tscn" id="5_48ne7"]
 [ext_resource type="PackedScene" uid="uid://e6ddqvfauo26" path="res://prefabs/obstacles/falling_tile.tscn" id="6_6xh4u"]
-[ext_resource type="PackedScene" uid="uid://by45wkkpv3w6f" path="res://prefabs/obstacles/kill_zone.tscn" id="7_cyt5c"]
+[ext_resource type="PackedScene" uid="uid://by45wkkpv3w6f" path="res://prefabs/level/kill_zone.tscn" id="7_cyt5c"]
 [ext_resource type="PackedScene" uid="uid://dvvbyxj1w0ec0" path="res://prefabs/obstacles/bumper.tscn" id="8_7x1jh"]
 [ext_resource type="PackedScene" uid="uid://b5ig8fkwnchd6" path="res://prefabs/obstacles/spinning_bar.tscn" id="9_hfwtw"]
 [ext_resource type="PackedScene" uid="uid://cpe2p7erci6f1" path="res://prefabs/obstacles/pusher.tscn" id="10_2mu0v"]
 [ext_resource type="PackedScene" uid="uid://cfs0cnyujig6e" path="res://prefabs/obstacles/jump_pad.tscn" id="11_jmx14"]
 [ext_resource type="PackedScene" uid="uid://csoxifh1vvq5o" path="res://prefabs/obstacles/pendulum.tscn" id="12_eaa0b"]
-[ext_resource type="PackedScene" uid="uid://dsuv0und2v60y" path="res://prefabs/obstacles/checkpoint.tscn" id="13_a5rnb"]
+[ext_resource type="PackedScene" uid="uid://dsuv0und2v60y" path="res://prefabs/level/checkpoint.tscn" id="13_a5rnb"]
 
 [node name="MovementTest" type="Node2D" unique_id=1692643384]
 
@@ -22,26 +22,13 @@ tile_set = ExtResource("1_5mn7q")
 collision_visibility_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="PlayerController" parent="." unique_id=608662387 instance=ExtResource("2_41f4w")]
-position = Vector2(835, 2131)
-
-[node name="Music" type="FmodEventEmitter2D" parent="PlayerController" unique_id=481129022]
+[node name="Music" type="FmodEventEmitter2D" parent="." unique_id=481129022]
 event_guid = "{15034df4-60a8-44a6-9025-6900b0b1971b}"
 autoplay = true
 volume = 0.7
-position = Vector2(-88, -408)
 
-[node name="FmodBankLoader" type="FmodBankLoader" parent="PlayerController" unique_id=651470101]
-bank_paths = ["res://fmod_banks/Desktop/Player.bank", "res://fmod_banks/Desktop/Master.bank", "res://fmod_banks/Desktop/Music.bank"]
-
-[node name="Jump" type="FmodEventEmitter2D" parent="PlayerController" unique_id=1382024374]
-event_guid = "{5568f07f-c478-4375-ae58-4c9e7eb19d09}"
-position = Vector2(-88, -408)
-
-[node name="FmodListener2D" type="FmodListener2D" parent="PlayerController" unique_id=56724244]
-
-[node name="Footsteps" type="FmodEventEmitter2D" parent="PlayerController" unique_id=189101621]
-event_guid = "{ac0506aa-da42-4e34-bc3c-55ef4da76530}"
+[node name="PlayerController" parent="." unique_id=608662387 instance=ExtResource("2_41f4w")]
+position = Vector2(835, 2131)
 
 [node name="Crate" parent="." unique_id=1864319949 instance=ExtResource("3_fr1um")]
 position = Vector2(7728, 2448)

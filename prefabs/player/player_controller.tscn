@@ -570,9 +570,19 @@ one_shot = true
 [node name="DebugStateLabel" type="Label" parent="." unique_id=1054361528]
 unique_name_in_owner = true
 offset_left = -240.0
-offset_top = -300.0
+offset_top = -203.0
 offset_right = 240.0
-offset_bottom = -228.0
+offset_bottom = -131.0
 theme_override_font_sizes/font_size = 48
 text = "FALL"
 horizontal_alignment = 1
+
+[node name="Jump" type="FmodEventEmitter2D" parent="." unique_id=1246741973]
+event_guid = "{5568f07f-c478-4375-ae58-4c9e7eb19d09}"
+unique_name_in_owner = true
+
+[node name="Footsteps" type="FmodEventEmitter2D" parent="." unique_id=1515966747]
+event_guid = "{ac0506aa-da42-4e34-bc3c-55ef4da76530}"
+unique_name_in_owner = true
+
+[node name="Listener" type="FmodListener2D" parent="." unique_id=406665698]

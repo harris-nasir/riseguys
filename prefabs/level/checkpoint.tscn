@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dsuv0und2v60y"]
 
-[ext_resource type="Script" uid="uid://b10f7vcdxf38d" path="res://scripts/obstacles/checkpoint.gd" id="1_unor6"]
+[ext_resource type="Script" uid="uid://b10f7vcdxf38d" path="res://scripts/level/checkpoint.gd" id="1_unor6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_unor6"]
 size = Vector2(96, 480)

@@ -1,8 +1,6 @@
 class_name PlayerCharacter
 extends CharacterBody2D
 
-var FootstepTimer = 0
-var FootstepTimerReset = 0.3
 enum State {
 	FALL,
 	FLOOR,
@@ -24,6 +22,7 @@ enum State {
 const TILE := Grid.TILE
 const DEATH_TIME := 1.0 ## seconds frozen before respawning
 const RESPAWN_TIME := 0.3 ## seconds fading back in before the player can move
+const FOOTSTEP_INTERVAL := 0.3 ## seconds between steps when walking, sprinting steps faster
 const HANG_OFFSET := 56.0 ## px from the grab point down to the player's center
 const GROUND_STATES: Array[State] = [State.FLOOR, State.SLIDE, State.TURNING] ## walking off from these gives coyote time
 
@@ -96,6 +95,7 @@ var can_dive := false
 var is_sprinting := false
 var wall_jump_start := Vector2.ZERO
 var slide_friction := 0.0
+var footstep_timer := 0.0
 var state_timer := 0.0 ## counts down in KNOCKBACK, DEAD and RESPAWN
 var grabbed: Grabbable
 var grab_surface: GrabSurface
@@ -113,6 +113,8 @@ var spawn_position: Vector2
 @onready var wall_slide_ray_cast: RayCast2D = %WallSlideRayCast
 @onready var grab_ray_cast: RayCast2D = %GrabRayCast
 @onready var state_label: Label = %DebugStateLabel
+@onready var jump_sound: Node2D = %Jump
+@onready var footstep_sound: Node2D = %Footsteps
 
 
 func _ready() -> void:
@@ -156,7 +158,7 @@ func switch_state(to_state: State) -> void:
 				switch_state(State.RISE)
 
 		State.RISE:
-			$Jump.play()
+			jump_sound.play()
 			if previous_state == State.TURNING:
 				animated_sprite.play("flip")
 				is_sprinting = false
@@ -172,7 +174,7 @@ func switch_state(to_state: State) -> void:
 			reset_physics_interpolation()
 
 		State.LEDGE_JUMP:
-			$Jump.play()
+			jump_sound.play()
 			animated_sprite.play("flip")
 			velocity.y = ledge_jump_velocity
 			is_sprinting = false
@@ -184,7 +186,7 @@ func switch_state(to_state: State) -> void:
 			is_sprinting = false
 
 		State.WALL_JUMP:
-			$Jump.play()
+			jump_sound.play()
 			animated_sprite.play("jump")
 			velocity.y = wall_jump_velocity
 			set_facing_direction(-facing_direction)
@@ -285,16 +287,14 @@ func process_floor_state(delta: float) -> void:
 			set_facing_direction(get_input_direction())
 	if is_sprinting:
 		animated_sprite.play("sprint")
+		play_footsteps(delta, FOOTSTEP_INTERVAL * walk_speed / sprint_speed)
 		handle_sprint(delta)
+	elif get_input_direction():
+		animated_sprite.play("walk")
+		play_footsteps(delta, FOOTSTEP_INTERVAL)
+		handle_movement()
 	else:
-		if get_input_direction():
-			animated_sprite.play("walk")
-			if FootstepTimer <= 0:
-				$Footsteps.play()
-				FootstepTimer = FootstepTimerReset
-			FootstepTimer -= delta
-		else:
-			animated_sprite.play("idle")
+		animated_sprite.play("idle")
 		handle_movement()
 
 	if not is_on_floor():
@@ -474,6 +474,14 @@ func handle_air_movement(delta: float) -> void:
 		handle_sprint(delta)
 	else:
 		handle_movement()
+
+
+## first step plays right away, then one every interval
+func play_footsteps(delta: float, interval: float) -> void:
+	footstep_timer -= delta
+	if footstep_timer <= 0:
+		footstep_sound.play()
+		footstep_timer = interval
 
 
 func set_facing_direction(direction: float) -> void:

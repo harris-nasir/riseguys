@@ -1,0 +1,32 @@
+[gd_scene format=4 uid="uid://b31dxlcut30o1"]
+
+[ext_resource type="TileSet" uid="uid://cn8i7wbeeftfc" path="res://resources/tilesets/prototype_terrain.tres" id="1_ds0u5"]
+[ext_resource type="PackedScene" uid="uid://bimrbusqh5ikp" path="res://prefabs/player/player_controller.tscn" id="2_4s5u3"]
+[ext_resource type="PackedScene" uid="uid://by45wkkpv3w6f" path="res://prefabs/level/kill_zone.tscn" id="3_eokde"]
+[ext_resource type="PackedScene" uid="uid://bkbxjudbtlu7q" path="res://prefabs/level/finish_line.tscn" id="4_ulyey"]
+
+[node name="Level" type="Node2D" unique_id=116571300]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1516582344]
+tile_map_data = PackedByteArray("AAAIAAEAAAACAAIAAAAHAAEAAAABAAIAAAAGAAEAAAABAAIAAAAFAAEAAAABAAIAAAAEAAEAAAABAAIAAAADAAEAAAABAAIAAAACAAEAAAABAAIAAAABAAEAAAABAAIAAAAAAAEAAAABAAIAAAD//wEAAAABAAIAAAD+/wEAAAABAAIAAAD9/wEAAAAAAAIAAAAIAAAAAAACAAAAAAAHAAAAAAABAAAAAAAGAAAAAAABAAAAAAAFAAAAAAABAAAAAAAEAAAAAAABAAAAAAADAAAAAAABAAAAAAACAAAAAAABAAAAAAABAAAAAAABAAAAAAAAAAAAAAABAAAAAAD//wAAAAABAAAAAAD+/wAAAAABAAAAAAD9/wAAAAAAAAAAAAAbAAEAAAACAAIAAAAaAAEAAAABAAIAAAAZAAEAAAABAAIAAAAYAAEAAAABAAIAAAAXAAEAAAABAAIAAAAWAAEAAAABAAIAAAAVAAEAAAABAAIAAAAUAAEAAAABAAIAAAATAAEAAAABAAIAAAASAAEAAAABAAIAAAARAAEAAAABAAIAAAAQAAEAAAAAAAIAAAAbAAAAAAACAAAAAAAaAAAAAAABAAAAAAAZAAAAAAABAAAAAAAYAAAAAAABAAAAAAAXAAAAAAABAAAAAAAWAAAAAAABAAAAAAAVAAAAAAABAAAAAAAUAAAAAAABAAAAAAATAAAAAAABAAAAAAASAAAAAAABAAAAAAARAAAAAAABAAAAAAAQAAAAAAAAAAAAAAA=")
+tile_set = ExtResource("1_ds0u5")
+
+[node name="Music" type="FmodEventEmitter2D" parent="." unique_id=1351275695]
+event_name = "event:/Music/Song 1"
+event_guid = "{15034df4-60a8-44a6-9025-6900b0b1971b}"
+autoplay = true
+volume = 0.7
+
+[node name="PlayerController" parent="." unique_id=1785617963 instance=ExtResource("2_4s5u3")]
+position = Vector2(96, -48)
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=592764681]
+
+[node name="KillZone" parent="Obstacles" unique_id=245429148 instance=ExtResource("3_eokde")]
+position = Vector2(1152, 960)
+width = 80
+
+[node name="FinishLine" parent="." unique_id=653559746 instance=ExtResource("4_ulyey")]
+position = Vector2(2304, 0)
+
+[node name="Props" type="Node2D" parent="." unique_id=2120873462]
