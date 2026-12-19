@@ -1,0 +1,769 @@
+[gd_scene format=4 uid="uid://cs18nt6oy4xl3"]
+
+[ext_resource type="PackedScene" uid="uid://b31dxlcut30o1" path="res://scenes/levels/level_template.tscn" id="1_gljil"]
+[ext_resource type="PackedScene" uid="uid://cfs0cnyujig6e" path="res://prefabs/obstacles/jump_pad.tscn" id="2_kkykr"]
+[ext_resource type="PackedScene" uid="uid://hc05fmmx1qvn" path="res://prefabs/obstacles/conveyor.tscn" id="3_ggg38"]
+[ext_resource type="PackedScene" uid="uid://c011n8p5y30rw" path="res://prefabs/obstacles/moving_platform.tscn" id="4_lumkw"]
+[ext_resource type="PackedScene" uid="uid://dsuv0und2v60y" path="res://prefabs/level/checkpoint.tscn" id="5_sdm4q"]
+[ext_resource type="PackedScene" uid="uid://b5ig8fkwnchd6" path="res://prefabs/obstacles/spinning_bar.tscn" id="6_lumkw"]
+[ext_resource type="PackedScene" uid="uid://by45wkkpv3w6f" path="res://prefabs/level/kill_zone.tscn" id="6_mk4qv"]
+[ext_resource type="PackedScene" uid="uid://dvvbyxj1w0ec0" path="res://prefabs/obstacles/bumper.tscn" id="7_sdm4q"]
+
+[node name="Level" unique_id=116571300 instance=ExtResource("1_gljil")]
+
+[node name="TileMapLayer" parent="." index="0" unique_id=1516582344]
+tile_map_data = PackedByteArray("AAD+/wAAAAABAAAAAAD//wAAAAABAAAAAAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAADAAEAAAABAAIAAAACAAEAAAABAAIAAAABAAEAAAABAAIAAAAAAAEAAAABAAIAAAD//wEAAAABAAIAAAD+/wEAAAABAAIAAAAEAAAAAAABAAAAAAAEAAEAAAABAAIAAAAFAAEAAAABAAIAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAYAAAAIAAAAAAABAAEAAAAIAAEAAAABAAIAAAAHAAEAAAABAAIAAAAGAAEAAAABAAIAAAAJAAAAAAABAAEAAAAKAAAAAAAAAAYAAAAKAAEAAAABAAIAAAAJAAEAAAABAAIAAAAJAP//AAABAAEAAAAJAP7/AAABAAEAAAAJAP3/AAABAAEAAAAJAPz/AAABAAYAAAAKAP3/AAACAAEAAAAKAP7/AAACAAEAAAAKAP//AAACAAEAAAALAAEAAAABAAIAAAAMAAEAAAABAAIAAAANAAEAAAABAAIAAAAOAAEAAAABAAIAAAARAAEAAAABAAIAAAARAAAAAAABAAAAAAAQAAEAAAABAAIAAAAQAAAAAAABAAAAAAAPAAEAAAABAAIAAAAPAAAAAAABAAAAAAAOAAAAAAABAAAAAAANAAAAAAABAAAAAAAMAAAAAAABAAAAAAALAAAAAAABAAAAAAASAAEAAAABAAIAAAASAAAAAAABAAYAAAASAP//AAAAAAEAAAASAP7/AAAAAAEAAAASAP3/AAAAAAEAAAASAPz/AAAAAAEAAAAVAAEAAAABAAIAAAAVAAAAAAABAAEAAAAVAP//AAABAAEAAAAVAP7/AAABAAEAAAAVAP3/AAABAAEAAAAVAPz/AAABAAEAAAAUAAEAAAABAAIAAAAUAAAAAAABAAEAAAAUAP//AAABAAEAAAAUAP7/AAABAAEAAAAUAP3/AAABAAEAAAAUAPz/AAABAAEAAAATAAEAAAABAAIAAAATAAAAAAABAAEAAAATAP//AAABAAEAAAATAP7/AAABAAEAAAATAP3/AAABAAEAAAATAPz/AAABAAEAAAAKAPz/AAACAAEAAAAKAPv/AAACAAEAAAAKAPr/AAACAAAAAAAVAPv/AAABAAEAAAAVAPr/AAABAAAAAAAUAPv/AAABAAEAAAAUAPr/AAABAAAAAAATAPv/AAABAAEAAAATAPr/AAABAAAAAAASAPv/AAAAAAEAAAASAPr/AAAAAAAAAAD9/wEAAAABAAIAAAD9/wAAAAABAAAAAAD8/wEAAAABAAIAAAD8/wAAAAABAAAAAAD7/wEAAAABAAIAAAD7/wAAAAABAAAAAAD6/wEAAAABAAIAAAD6/wAAAAABAAAAAAD5/wEAAAABAAIAAAD4/wEAAAABAAIAAAD4/wAAAAABAAAAAAD3/wEAAAABAAIAAAD3/wAAAAABAAAAAAD2/wEAAAABAAIAAAD2/wAAAAABAAAAAAD1/wEAAAABAAIAAAD1/wAAAAABAAAAAAD0/wEAAAABAAIAAAD0/wAAAAABAAAAAADz/wEAAAABAAIAAADz/wAAAAABAAAAAADy/wEAAAABAAIAAADy/wAAAAABAAAAAADx/wEAAAABAAIAAADx/wAAAAABAAAAAADw/wEAAAABAAIAAADw/wAAAAAAAAYAAADw////AAACAAEAAADw//7/AAACAAEAAADw//3/AAACAAEAAADw//z/AAACAAEAAADw//v/AAACAAEAAADw//r/AAACAAEAAADw//n/AAACAAEAAADw//j/AAACAAEAAADv/wEAAAAAAAIAAADv/wAAAAAAAAEAAADv////AAAAAAEAAADv//7/AAAAAAEAAADv//3/AAAAAAEAAADv//z/AAAAAAEAAADv//v/AAAAAAEAAADv//r/AAAAAAEAAADv//n/AAAAAAEAAADv//j/AAAAAAEAAADw//f/AAACAAEAAADw//b/AAACAAEAAADw//X/AAACAAEAAADw//T/AAACAAEAAADw//P/AAACAAEAAADw//L/AAACAAAAAADv//f/AAAAAAEAAADv//b/AAAAAAEAAADv//X/AAAAAAEAAADv//T/AAAAAAEAAADv//P/AAAAAAEAAADv//L/AAAAAAAAAAAIAP//AAABAAEAAAAIAP7/AAABAAEAAAAIAP3/AAABAAEAAAAIAPz/AAABAAAAAAAHAP//AAAAAAEAAAAHAP7/AAAAAAEAAAAHAP3/AAAAAAEAAAAHAPz/AAAAAAAAAAAJAPv/AAAAAAEAAAAJAPr/AAAAAAAAAAAZAAEAAAACAAIAAAAZAAAAAAACAAEAAAAZAP//AAACAAEAAAAZAP7/AAACAAEAAAAZAP3/AAACAAEAAAAZAPz/AAACAAEAAAAZAPv/AAACAAEAAAAZAPr/AAACAAAAAAAYAAEAAAABAAIAAAAYAAAAAAABAAEAAAAYAP//AAABAAEAAAAYAP7/AAABAAEAAAAYAP3/AAABAAEAAAAYAPz/AAABAAEAAAAYAPv/AAABAAEAAAAYAPr/AAABAAAAAAAXAAEAAAABAAIAAAAXAAAAAAABAAEAAAAXAP//AAABAAEAAAAXAP7/AAABAAEAAAAXAP3/AAABAAEAAAAXAPz/AAABAAEAAAAXAPv/AAABAAEAAAAXAPr/AAABAAAAAAAWAAEAAAABAAIAAAAWAAAAAAABAAEAAAAWAP//AAABAAEAAAAWAP7/AAABAAEAAAAWAP3/AAABAAEAAAAWAPz/AAABAAEAAAAWAPv/AAABAAEAAAAWAPr/AAABAAAAAAAvAPr/AAACAAAAAAAuAPr/AAABAAAAAAAtAPr/AAABAAAAAAAsAPr/AAAAAAAAAABBAPv/AAABAAIAAABAAPv/AAAAAAIAAAAvAPv/AAACAAIAAAAuAPv/AAABAAIAAAAtAPv/AAABAAIAAAAsAPv/AAAAAAIAAABDAPv/AAACAAIAAABDAPr/AAACAAAAAABCAPv/AAABAAIAAABCAPr/AAABAAAAAABBAPr/AAABAAAAAABAAPr/AAAAAAAAAAD5/wAAAAABAAAAAABnAPv/AAABAAUAAABnAPr/AAABAAAAAABmAPv/AAABAAIAAABmAPr/AAABAAAAAABlAPv/AAABAAIAAABlAPr/AAABAAAAAABkAPv/AAABAAIAAABkAPr/AAABAAAAAABjAPv/AAABAAIAAABjAPr/AAABAAAAAABiAPv/AAABAAIAAABiAPr/AAABAAAAAABhAPv/AAABAAIAAABhAPr/AAABAAAAAABgAPv/AAABAAIAAABgAPr/AAABAAAAAABfAPv/AAAAAAIAAABfAPr/AAAAAAAAAABoAAAAAAACAAEAAABoAP//AAACAAEAAABoAP7/AAACAAEAAABoAP3/AAACAAEAAABoAPz/AAACAAEAAABoAPv/AAACAAEAAABoAPr/AAACAAAAAABnAAAAAAAAAAEAAABnAP//AAAAAAEAAABnAP7/AAAAAAEAAABnAP3/AAAAAAEAAABnAPz/AAAAAAEAAABxAAAAAAAAAAEAAABxAP//AAAAAAEAAABxAP7/AAAAAAEAAABxAP3/AAAAAAEAAABxAPz/AAAAAAEAAABxAPv/AAAAAAEAAABxAPr/AAAAAAEAAABxAPn/AAAAAAEAAABxAPj/AAAAAAEAAABxAPf/AAAAAAEAAABxAPb/AAAAAAEAAABxAPX/AAAAAAEAAABxAPT/AAAAAAEAAABxAPP/AAAAAAEAAABxAPL/AAAAAAEAAABxAPH/AAAAAAEAAABxAPD/AAAAAAEAAABoAAwAAAACAAEAAABoAAsAAAACAAEAAABoAAoAAAACAAEAAABoAAkAAAACAAEAAABoAAgAAAACAAEAAABoAAcAAAACAAEAAABoAAYAAAACAAEAAABoAAUAAAACAAEAAABoAAQAAAACAAEAAABoAAMAAAACAAEAAABoAAIAAAACAAEAAABoAAEAAAACAAEAAABnAAwAAAAAAAEAAABnAAsAAAAAAAEAAABnAAoAAAAAAAEAAABnAAkAAAAAAAEAAABnAAgAAAAAAAEAAABnAAcAAAAAAAEAAABnAAYAAAAAAAEAAABnAAUAAAAAAAEAAABnAAQAAAAAAAEAAABnAAMAAAAAAAEAAABnAAIAAAAAAAEAAABnAAEAAAAAAAEAAABxAAwAAAAAAAEAAABxAAsAAAAAAAEAAABxAAoAAAAAAAEAAABxAAkAAAAAAAEAAABxAAgAAAAAAAEAAABxAAcAAAAAAAEAAABxAAYAAAAAAAEAAABxAAUAAAAAAAEAAABxAAQAAAAAAAEAAABxAAMAAAAAAAEAAABxAAIAAAAAAAEAAABxAAEAAAAAAAEAAABoABAAAAACAAEAAABoAA8AAAACAAEAAABoAA4AAAACAAEAAABoAA0AAAACAAEAAABnABAAAAAAAAEAAABnAA8AAAAAAAEAAABnAA4AAAAAAAEAAABnAA0AAAAAAAEAAABoABQAAAABAAIAAABoABMAAAAAAAYAAABoABIAAAACAAEAAABoABEAAAACAAEAAABnABQAAAAAAAIAAABnABMAAAAAAAEAAABnABIAAAAAAAEAAABnABEAAAAAAAEAAABxABQAAAABAAIAAABxABMAAAABAAYAAABwABQAAAABAAIAAABwABMAAAABAAAAAABvABQAAAABAAIAAABvABMAAAABAAAAAABuABQAAAABAAIAAABuABMAAAABAAAAAABtABQAAAABAAIAAABtABMAAAABAAAAAABsABQAAAABAAIAAABsABMAAAABAAAAAABrABQAAAABAAIAAABrABMAAAABAAAAAABqABQAAAABAAIAAABqABMAAAABAAAAAABpABQAAAABAAIAAABpABMAAAABAAAAAABxABIAAAAAAAEAAABxABEAAAAAAAEAAABxABAAAAAAAAEAAABxAA8AAAAAAAEAAABxAA4AAAAAAAEAAABxAA0AAAAAAAEAAAByABQAAAACAAIAAAByABMAAAACAAEAAAByABIAAAACAAEAAAByABEAAAACAAEAAAByABAAAAACAAEAAAByAA8AAAACAAEAAAByAA4AAAACAAEAAAByAA0AAAACAAEAAAByAAwAAAACAAEAAAByAAsAAAACAAEAAAByAAoAAAACAAEAAAByAAkAAAACAAEAAAByAAgAAAACAAEAAAByAAcAAAACAAEAAAByAAYAAAACAAEAAAByAAUAAAACAAEAAAByAAQAAAACAAEAAAByAAMAAAACAAEAAAByAAIAAAACAAEAAAByAAEAAAACAAEAAAByAAAAAAACAAEAAAByAP//AAACAAEAAAByAP7/AAACAAEAAAByAP3/AAACAAEAAAByAPz/AAACAAEAAAByAPv/AAACAAEAAAByAPr/AAACAAEAAAByAPn/AAACAAEAAAByAPj/AAACAAEAAAByAPf/AAACAAEAAAByAPb/AAACAAEAAAByAPX/AAACAAEAAAByAPT/AAACAAEAAAByAPP/AAACAAEAAAByAPL/AAACAAEAAAByAPH/AAACAAEAAAByAPD/AAACAAEAAAByAO//AAACAAEAAAByAO7/AAACAAEAAAByAO3/AAACAAEAAAByAOz/AAACAAEAAAByAOv/AAACAAEAAAByAOr/AAACAAAAAABxAO//AAAAAAEAAABxAO7/AAAAAAEAAABxAO3/AAAAAAEAAABxAOz/AAAAAAEAAABxAOv/AAAAAAEAAABxAOr/AAAAAAAAAAA=")
+
+[node name="Music" parent="." index="1" unique_id=1351275695]
+event_name = "event:/Music/Day 1"
+event_guid = "{7e5d2076-df86-492f-b3b9-40d257317045}"
+
+[node name="PlayerController" parent="." index="2" unique_id=1785617963]
+position = Vector2(-1152, -192)
+
+[node name="KillZone" parent="Obstacles" parent_id_path=PackedInt32Array(592764681) index="0" unique_id=245429148]
+position = Vector2(2880, 1008)
+
+[node name="FinishLine" parent="." index="4" unique_id=653559746]
+position = Vector2(10464, 1344)
+width = 8
+height = 2
+
+[node name="KillZone" parent="." index="6" unique_id=1753288754 instance=ExtResource("6_mk4qv")]
+position = Vector2(360, 264)
+width = 200
+
+[node name="Tutorial" type="Node2D" parent="." index="7" unique_id=855863492]
+position = Vector2(504, -744)
+
+[node name="Label2" type="Label" parent="Tutorial" index="0" unique_id=1041046016]
+offset_left = -1861.0
+offset_top = 141.0
+offset_right = -1435.0
+offset_bottom = 407.0
+text = "MOVE!
+
+[A] or [D]"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="Tutorial" index="1" unique_id=1413482958]
+offset_left = -1437.0
+offset_top = 34.0
+offset_right = -517.0
+offset_bottom = 607.0
+text = "JUMP!
+(HOLD TO RISE HIGHER)
+[   SPACE   ]
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+metadata/_edit_lock_ = true
+
+[node name="Label3" type="Label" parent="Tutorial" index="2" unique_id=271603728]
+offset_left = 377.0
+offset_top = -216.0
+offset_right = 1297.0
+offset_bottom = 357.0
+text = "DASH!
+(AT THE APEX OF YOUR JUMP)
+[   SHIFT   ]
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+metadata/_edit_lock_ = true
+
+[node name="Label4" type="Label" parent="Tutorial" index="3" unique_id=484586419]
+offset_left = 1488.0
+offset_top = -432.0
+offset_right = 2408.0
+offset_bottom = 141.0
+text = "GO!"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+metadata/_edit_lock_ = true
+
+[node name="Bumper17" parent="Tutorial" index="4" unique_id=288572156 instance=ExtResource("7_sdm4q")]
+position = Vector2(-720, 624)
+
+[node name="JumpPad" parent="Tutorial" index="5" unique_id=1161131580 instance=ExtResource("2_kkykr")]
+position = Vector2(600, 720)
+width = 1
+
+[node name="Conveyor" parent="Tutorial" index="6" unique_id=2094095354 instance=ExtResource("3_ggg38")]
+position = Vector2(936, 744)
+constant_linear_velocity = Vector2(-864, 0)
+width = 6
+speed = -9.0
+
+[node name="Course 1" type="Node2D" parent="." index="8" unique_id=886438012]
+
+[node name="Checkpoint" parent="Course 1" index="0" unique_id=946046666 instance=ExtResource("5_sdm4q")]
+position = Vector2(2232, -552)
+height = 10
+
+[node name="SpinBars" type="Node2D" parent="Course 1" index="1" unique_id=712982116]
+position = Vector2(3480, -960)
+
+[node name="SpinningBar" parent="Course 1/SpinBars" index="0" unique_id=1237373261 instance=ExtResource("6_lumkw")]
+position = Vector2(-600, 0)
+length = 4.0
+
+[node name="SpinningBar2" parent="Course 1/SpinBars" index="1" unique_id=1974043697 instance=ExtResource("6_lumkw")]
+position = Vector2(360, 0)
+length = 4.0
+speed = -0.25
+
+[node name="Conveyors" type="Node2D" parent="Course 1" index="2" unique_id=1621971976]
+position = Vector2(3456, -600)
+
+[node name="Conveyors1" type="Node2D" parent="Course 1/Conveyors" index="0" unique_id=1880395099]
+position = Vector2(-768, 72)
+
+[node name="Conveyor2" parent="Course 1/Conveyors/Conveyors1" index="0" unique_id=1390976239 instance=ExtResource("3_ggg38")]
+position = Vector2(-96, 0)
+constant_linear_velocity = Vector2(192, 0)
+width = 2
+speed = 2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyor3" parent="Course 1/Conveyors/Conveyors1" index="1" unique_id=946482127 instance=ExtResource("3_ggg38")]
+position = Vector2(96, 0)
+constant_linear_velocity = Vector2(-192, 0)
+width = 2
+speed = -2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyors2" type="Node2D" parent="Course 1/Conveyors" index="1" unique_id=195740760]
+position = Vector2(-384, 72)
+
+[node name="Conveyor2" parent="Course 1/Conveyors/Conveyors2" index="0" unique_id=1121949236 instance=ExtResource("3_ggg38")]
+position = Vector2(-96, 0)
+constant_linear_velocity = Vector2(192, 0)
+width = 2
+speed = 2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyor3" parent="Course 1/Conveyors/Conveyors2" index="1" unique_id=1928157803 instance=ExtResource("3_ggg38")]
+position = Vector2(96, 0)
+constant_linear_velocity = Vector2(-192, 0)
+width = 2
+speed = -2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyors3" type="Node2D" parent="Course 1/Conveyors" index="2" unique_id=405337968]
+position = Vector2(192, 72)
+
+[node name="Conveyor2" parent="Course 1/Conveyors/Conveyors3" index="0" unique_id=1902682403 instance=ExtResource("3_ggg38")]
+position = Vector2(-96, 0)
+constant_linear_velocity = Vector2(192, 0)
+width = 2
+speed = 2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyor3" parent="Course 1/Conveyors/Conveyors3" index="1" unique_id=1205511764 instance=ExtResource("3_ggg38")]
+position = Vector2(96, 0)
+constant_linear_velocity = Vector2(-192, 0)
+width = 2
+speed = -2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyors4" type="Node2D" parent="Course 1/Conveyors" index="3" unique_id=571756382]
+position = Vector2(576, 72)
+
+[node name="Conveyor2" parent="Course 1/Conveyors/Conveyors4" index="0" unique_id=2032522578 instance=ExtResource("3_ggg38")]
+position = Vector2(-96, 0)
+constant_linear_velocity = Vector2(192, 0)
+width = 2
+speed = 2.0
+metadata/_edit_lock_ = true
+
+[node name="Conveyor3" parent="Course 1/Conveyors/Conveyors4" index="1" unique_id=933486297 instance=ExtResource("3_ggg38")]
+position = Vector2(96, 0)
+constant_linear_velocity = Vector2(-192, 0)
+width = 2
+speed = -2.0
+metadata/_edit_lock_ = true
+
+[node name="Bumpers1" type="Node2D" parent="Course 1" index="3" unique_id=13571817]
+position = Vector2(3360, -960)
+
+[node name="Bumper8" parent="Course 1/Bumpers1" index="0" unique_id=1388566380 instance=ExtResource("7_sdm4q")]
+position = Vector2(480, 0)
+
+[node name="Bumper11" parent="Course 1/Bumpers1" index="1" unique_id=2128005545 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, -192)
+
+[node name="Bumper12" parent="Course 1/Bumpers1" index="2" unique_id=72438481 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, -192)
+
+[node name="Bumper13" parent="Course 1/Bumpers1" index="3" unique_id=716911155 instance=ExtResource("7_sdm4q")]
+position = Vector2(-672, -192)
+
+[node name="Bumper14" parent="Course 1/Bumpers1" index="4" unique_id=2111775802 instance=ExtResource("7_sdm4q")]
+position = Vector2(672, -192)
+
+[node name="Bumper15" parent="Course 1/Bumpers1" index="5" unique_id=257749288 instance=ExtResource("7_sdm4q")]
+position = Vector2(-480, 432)
+
+[node name="Bumper16" parent="Course 1/Bumpers1" index="6" unique_id=1284017324 instance=ExtResource("7_sdm4q")]
+position = Vector2(480, 432)
+
+[node name="Bumper9" parent="Course 1/Bumpers1" index="7" unique_id=1783774633 instance=ExtResource("7_sdm4q")]
+position = Vector2(-480, 0)
+
+[node name="Course 2" type="Node2D" parent="." index="9" unique_id=1738949393]
+position = Vector2(5376, -864)
+
+[node name="Checkpoint2" parent="Course 2" index="0" unique_id=9330379 instance=ExtResource("5_sdm4q")]
+position = Vector2(-912, 288)
+height = 10
+
+[node name="JumpPads" type="Node2D" parent="Course 2" index="1" unique_id=836366163]
+position = Vector2(-1032, 288)
+
+[node name="JumpPad2" parent="Course 2/JumpPads" index="0" unique_id=455220446 instance=ExtResource("2_kkykr")]
+position = Vector2(360, 24)
+height = 7.0
+
+[node name="JumpPad4" parent="Course 2/JumpPads" index="1" unique_id=1535283078 instance=ExtResource("2_kkykr")]
+position = Vector2(744, 24)
+height = 7.0
+
+[node name="JumpPad6" parent="Course 2/JumpPads" index="2" unique_id=736829903 instance=ExtResource("2_kkykr")]
+position = Vector2(1128, 24)
+height = 7.0
+
+[node name="JumpPad8" parent="Course 2/JumpPads" index="3" unique_id=1231202049 instance=ExtResource("2_kkykr")]
+position = Vector2(1512, 24)
+height = 7.0
+
+[node name="Bumpers2" type="Node2D" parent="Course 2" index="2" unique_id=1124759893]
+position = Vector2(0, -96)
+
+[node name="Bumper" parent="Course 2/Bumpers2" index="0" unique_id=107594803 instance=ExtResource("7_sdm4q")]
+position = Vector2(-480, 192)
+radius = 0.25
+
+[node name="Bumper2" parent="Course 2/Bumpers2" index="1" unique_id=539032543 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, -72)
+radius = 0.5
+
+[node name="Bumper4" parent="Course 2/Bumpers2" index="2" unique_id=1201302589 instance=ExtResource("7_sdm4q")]
+position = Vector2(672, -72)
+radius = 0.5
+
+[node name="Bumper5" parent="Course 2/Bumpers2" index="3" unique_id=1827039070 instance=ExtResource("7_sdm4q")]
+position = Vector2(-480, -360)
+rotation = 1.5707964
+radius = 0.25
+
+[node name="Bumper10" parent="Course 2/Bumpers2" index="4" unique_id=968680238 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, -360)
+rotation = 1.5707964
+radius = 0.25
+
+[node name="Bumper3" parent="Course 2/Bumpers2" index="5" unique_id=1840165167 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 192)
+radius = 0.25
+
+[node name="Course 3" type="Node2D" parent="." index="10" unique_id=230868344]
+position = Vector2(7728, -1008)
+
+[node name="Platforms" type="Node2D" parent="Course 3" index="0" unique_id=1098531856]
+position = Vector2(-48, 48)
+
+[node name="MovingPlatform" parent="Course 3/Platforms" index="0" unique_id=1461152825 instance=ExtResource("4_lumkw")]
+position = Vector2(-1008, 408)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform2" parent="Course 3/Platforms" index="1" unique_id=1592359954 instance=ExtResource("4_lumkw")]
+position = Vector2(-720, 120)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform3" parent="Course 3/Platforms" index="2" unique_id=428259035 instance=ExtResource("4_lumkw")]
+position = Vector2(-432, 408)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform5" parent="Course 3/Platforms" index="3" unique_id=429937099 instance=ExtResource("4_lumkw")]
+position = Vector2(144, 408)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform6" parent="Course 3/Platforms" index="4" unique_id=534853049 instance=ExtResource("4_lumkw")]
+position = Vector2(432, 120)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform7" parent="Course 3/Platforms" index="5" unique_id=1620668054 instance=ExtResource("4_lumkw")]
+position = Vector2(720, 408)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform8" parent="Course 3/Platforms" index="6" unique_id=29864023 instance=ExtResource("4_lumkw")]
+position = Vector2(1008, 120)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform16" parent="Course 3/Platforms" index="7" unique_id=88791070 instance=ExtResource("4_lumkw")]
+position = Vector2(1296, 408)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform10" parent="Course 3/Platforms" index="8" unique_id=981878803 instance=ExtResource("4_lumkw")]
+position = Vector2(-432, -168)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform17" parent="Course 3/Platforms" index="9" unique_id=463340837 instance=ExtResource("4_lumkw")]
+position = Vector2(-144, 120)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform15" parent="Course 3/Platforms" index="10" unique_id=476535394 instance=ExtResource("4_lumkw")]
+position = Vector2(-1008, -168)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform11" parent="Course 3/Platforms" index="11" unique_id=1738067496 instance=ExtResource("4_lumkw")]
+position = Vector2(144, -168)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform13" parent="Course 3/Platforms" index="12" unique_id=1046437341 instance=ExtResource("4_lumkw")]
+position = Vector2(720, -168)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="MovingPlatform14" parent="Course 3/Platforms" index="13" unique_id=1364606608 instance=ExtResource("4_lumkw")]
+position = Vector2(1296, -168)
+width = 2
+move_to = Vector2(0, -3)
+travel_time = 1.5
+wait_time = 0.0
+metadata/_edit_lock_ = true
+
+[node name="Bumpers3" type="Node2D" parent="Course 3" index="1" unique_id=271687876]
+position = Vector2(96, 48)
+
+[node name="Bumper26" parent="Course 3/Bumpers3" index="0" unique_id=700119759 instance=ExtResource("7_sdm4q")]
+position = Vector2(-576, -168)
+radius = 0.5
+
+[node name="Bumper28" parent="Course 3/Bumpers3" index="1" unique_id=1896766382 instance=ExtResource("7_sdm4q")]
+position = Vector2(-864, 120)
+radius = 0.5
+
+[node name="Bumper33" parent="Course 3/Bumpers3" index="2" unique_id=387558001 instance=ExtResource("7_sdm4q")]
+position = Vector2(-864, 120)
+radius = 0.5
+
+[node name="Bumper29" parent="Course 3/Bumpers3" index="3" unique_id=295454660 instance=ExtResource("7_sdm4q")]
+position = Vector2(-1152, 408)
+radius = 0.5
+
+[node name="Bumper30" parent="Course 3/Bumpers3" index="4" unique_id=91066679 instance=ExtResource("7_sdm4q")]
+position = Vector2(-1008, 264)
+radius = 0.25
+
+[node name="Bumper31" parent="Course 3/Bumpers3" index="5" unique_id=1538494940 instance=ExtResource("7_sdm4q")]
+position = Vector2(-720, 264)
+radius = 0.25
+
+[node name="Bumper34" parent="Course 3/Bumpers3" index="6" unique_id=691660790 instance=ExtResource("7_sdm4q")]
+position = Vector2(-864, -456)
+radius = 0.5
+
+[node name="Bumper35" parent="Course 3/Bumpers3" index="7" unique_id=236820125 instance=ExtResource("7_sdm4q")]
+position = Vector2(-1008, -312)
+radius = 0.25
+
+[node name="Bumper36" parent="Course 3/Bumpers3" index="8" unique_id=22961006 instance=ExtResource("7_sdm4q")]
+position = Vector2(-720, -312)
+radius = 0.25
+
+[node name="Bumper32" parent="Course 3/Bumpers3" index="9" unique_id=1907802280 instance=ExtResource("7_sdm4q")]
+position = Vector2(-576, 408)
+radius = 0.5
+
+[node name="Bumper37" parent="Course 3/Bumpers3" index="10" unique_id=686491275 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, -168)
+radius = 0.5
+
+[node name="Bumper38" parent="Course 3/Bumpers3" index="11" unique_id=1037575504 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 120)
+radius = 0.5
+
+[node name="Bumper39" parent="Course 3/Bumpers3" index="12" unique_id=1136657526 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 120)
+radius = 0.5
+
+[node name="Bumper40" parent="Course 3/Bumpers3" index="13" unique_id=742781115 instance=ExtResource("7_sdm4q")]
+position = Vector2(-432, 264)
+radius = 0.25
+
+[node name="Bumper41" parent="Course 3/Bumpers3" index="14" unique_id=7558318 instance=ExtResource("7_sdm4q")]
+position = Vector2(-144, 264)
+radius = 0.25
+
+[node name="Bumper42" parent="Course 3/Bumpers3" index="15" unique_id=12703738 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, -456)
+radius = 0.5
+
+[node name="Bumper43" parent="Course 3/Bumpers3" index="16" unique_id=146137198 instance=ExtResource("7_sdm4q")]
+position = Vector2(-432, -312)
+radius = 0.25
+
+[node name="Bumper44" parent="Course 3/Bumpers3" index="17" unique_id=534920935 instance=ExtResource("7_sdm4q")]
+position = Vector2(-144, -312)
+radius = 0.25
+
+[node name="Bumper45" parent="Course 3/Bumpers3" index="18" unique_id=1816765988 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 408)
+radius = 0.5
+
+[node name="Bumper46" parent="Course 3/Bumpers3" index="19" unique_id=244978083 instance=ExtResource("7_sdm4q")]
+position = Vector2(576, -168)
+radius = 0.5
+
+[node name="Bumper47" parent="Course 3/Bumpers3" index="20" unique_id=788112324 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 120)
+radius = 0.5
+
+[node name="Bumper48" parent="Course 3/Bumpers3" index="21" unique_id=329065610 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 120)
+radius = 0.5
+
+[node name="Bumper49" parent="Course 3/Bumpers3" index="22" unique_id=1251317696 instance=ExtResource("7_sdm4q")]
+position = Vector2(144, 264)
+radius = 0.25
+
+[node name="Bumper50" parent="Course 3/Bumpers3" index="23" unique_id=2099003177 instance=ExtResource("7_sdm4q")]
+position = Vector2(432, 264)
+radius = 0.25
+
+[node name="Bumper51" parent="Course 3/Bumpers3" index="24" unique_id=794399693 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, -456)
+radius = 0.5
+
+[node name="Bumper52" parent="Course 3/Bumpers3" index="25" unique_id=1853683712 instance=ExtResource("7_sdm4q")]
+position = Vector2(144, -312)
+radius = 0.25
+
+[node name="Bumper53" parent="Course 3/Bumpers3" index="26" unique_id=539099037 instance=ExtResource("7_sdm4q")]
+position = Vector2(432, -312)
+radius = 0.25
+
+[node name="Bumper54" parent="Course 3/Bumpers3" index="27" unique_id=859019204 instance=ExtResource("7_sdm4q")]
+position = Vector2(576, 408)
+radius = 0.5
+
+[node name="Bumper55" parent="Course 3/Bumpers3" index="28" unique_id=772566102 instance=ExtResource("7_sdm4q")]
+position = Vector2(1152, -168)
+radius = 0.5
+
+[node name="Bumper56" parent="Course 3/Bumpers3" index="29" unique_id=1859755790 instance=ExtResource("7_sdm4q")]
+position = Vector2(864, 120)
+radius = 0.5
+
+[node name="Bumper57" parent="Course 3/Bumpers3" index="30" unique_id=475128978 instance=ExtResource("7_sdm4q")]
+position = Vector2(864, 120)
+radius = 0.5
+
+[node name="Bumper58" parent="Course 3/Bumpers3" index="31" unique_id=1197910174 instance=ExtResource("7_sdm4q")]
+position = Vector2(720, 264)
+radius = 0.25
+
+[node name="Bumper59" parent="Course 3/Bumpers3" index="32" unique_id=126688665 instance=ExtResource("7_sdm4q")]
+position = Vector2(1008, 264)
+radius = 0.25
+
+[node name="Bumper60" parent="Course 3/Bumpers3" index="33" unique_id=470224921 instance=ExtResource("7_sdm4q")]
+position = Vector2(864, -456)
+radius = 0.5
+
+[node name="Bumper61" parent="Course 3/Bumpers3" index="34" unique_id=980762237 instance=ExtResource("7_sdm4q")]
+position = Vector2(720, -312)
+radius = 0.25
+
+[node name="Bumper62" parent="Course 3/Bumpers3" index="35" unique_id=338162802 instance=ExtResource("7_sdm4q")]
+position = Vector2(1008, -312)
+radius = 0.25
+
+[node name="Bumper63" parent="Course 3/Bumpers3" index="36" unique_id=601505753 instance=ExtResource("7_sdm4q")]
+position = Vector2(1152, 408)
+radius = 0.5
+
+[node name="Bumper27" parent="Course 3/Bumpers3" index="37" unique_id=2087265765 instance=ExtResource("7_sdm4q")]
+position = Vector2(-1152, -168)
+radius = 0.5
+
+[node name="Checkpoint3" parent="Course 3" index="2" unique_id=1130393146 instance=ExtResource("5_sdm4q")]
+position = Vector2(-1392, 432)
+height = 10
+
+[node name="VictoryPit" type="Node2D" parent="." index="11" unique_id=1498363076]
+position = Vector2(10344, 336)
+
+[node name="Checkpoint4" parent="VictoryPit" index="0" unique_id=448096242 instance=ExtResource("5_sdm4q")]
+position = Vector2(-576, -888)
+height = 10
+
+[node name="BumpersV" type="Node2D" parent="VictoryPit" index="1" unique_id=1620861348]
+position = Vector2(120, -912)
+
+[node name="Bumper64" parent="VictoryPit/BumpersV" index="0" unique_id=160652203 instance=ExtResource("7_sdm4q")]
+position = Vector2(-384, 192)
+radius = 0.25
+
+[node name="Bumper66" parent="VictoryPit/BumpersV" index="1" unique_id=660803563 instance=ExtResource("7_sdm4q")]
+position = Vector2(384, 192)
+radius = 0.25
+
+[node name="Bumper67" parent="VictoryPit/BumpersV" index="2" unique_id=489220346 instance=ExtResource("7_sdm4q")]
+position = Vector2(-192, 192)
+radius = 0.25
+
+[node name="Bumper68" parent="VictoryPit/BumpersV" index="3" unique_id=1159285934 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 192)
+radius = 0.25
+
+[node name="Bumper69" parent="VictoryPit/BumpersV" index="4" unique_id=768309797 instance=ExtResource("7_sdm4q")]
+position = Vector2(192, 192)
+radius = 0.25
+
+[node name="Bumper65" parent="VictoryPit/BumpersV" index="5" unique_id=1953634180 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 384)
+
+[node name="Bumper70" parent="VictoryPit/BumpersV" index="6" unique_id=1793927928 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, 384)
+radius = 0.25
+
+[node name="Bumper71" parent="VictoryPit/BumpersV" index="7" unique_id=966291513 instance=ExtResource("7_sdm4q")]
+position = Vector2(96, 384)
+radius = 0.25
+
+[node name="Bumper72" parent="VictoryPit/BumpersV" index="8" unique_id=1160684401 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 384)
+radius = 0.25
+
+[node name="Bumper73" parent="VictoryPit/BumpersV" index="9" unique_id=1815679234 instance=ExtResource("7_sdm4q")]
+position = Vector2(-384, 192)
+radius = 0.25
+
+[node name="Bumper74" parent="VictoryPit/BumpersV" index="10" unique_id=800620397 instance=ExtResource("7_sdm4q")]
+position = Vector2(384, 192)
+radius = 0.25
+
+[node name="Bumper75" parent="VictoryPit/BumpersV" index="11" unique_id=1271763033 instance=ExtResource("7_sdm4q")]
+position = Vector2(-192, 192)
+radius = 0.25
+
+[node name="Bumper76" parent="VictoryPit/BumpersV" index="12" unique_id=1781793549 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 192)
+radius = 0.25
+
+[node name="Bumper77" parent="VictoryPit/BumpersV" index="13" unique_id=1656951759 instance=ExtResource("7_sdm4q")]
+position = Vector2(192, 192)
+radius = 0.25
+
+[node name="Bumper78" parent="VictoryPit/BumpersV" index="14" unique_id=513612813 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 384)
+
+[node name="Bumper79" parent="VictoryPit/BumpersV" index="15" unique_id=1458012396 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, 384)
+radius = 0.25
+
+[node name="Bumper80" parent="VictoryPit/BumpersV" index="16" unique_id=287970510 instance=ExtResource("7_sdm4q")]
+position = Vector2(96, 384)
+radius = 0.25
+
+[node name="Bumper81" parent="VictoryPit/BumpersV" index="17" unique_id=281766910 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 384)
+
+[node name="Bumper82" parent="VictoryPit/BumpersV" index="18" unique_id=220101239 instance=ExtResource("7_sdm4q")]
+position = Vector2(-384, 576)
+radius = 0.25
+
+[node name="Bumper83" parent="VictoryPit/BumpersV" index="19" unique_id=544581000 instance=ExtResource("7_sdm4q")]
+position = Vector2(384, 576)
+radius = 0.25
+
+[node name="Bumper84" parent="VictoryPit/BumpersV" index="20" unique_id=2036061285 instance=ExtResource("7_sdm4q")]
+position = Vector2(-192, 576)
+radius = 0.25
+
+[node name="Bumper85" parent="VictoryPit/BumpersV" index="21" unique_id=1580980433 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 576)
+radius = 0.25
+
+[node name="Bumper86" parent="VictoryPit/BumpersV" index="22" unique_id=1181955637 instance=ExtResource("7_sdm4q")]
+position = Vector2(192, 576)
+radius = 0.25
+
+[node name="Bumper87" parent="VictoryPit/BumpersV" index="23" unique_id=167281400 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 768)
+radius = 0.25
+
+[node name="Bumper88" parent="VictoryPit/BumpersV" index="24" unique_id=265718975 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, 768)
+radius = 0.25
+
+[node name="Bumper89" parent="VictoryPit/BumpersV" index="25" unique_id=1800590544 instance=ExtResource("7_sdm4q")]
+position = Vector2(96, 768)
+radius = 0.25
+
+[node name="Bumper90" parent="VictoryPit/BumpersV" index="26" unique_id=1094554948 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 768)
+radius = 0.25
+
+[node name="Bumper91" parent="VictoryPit/BumpersV" index="27" unique_id=176952732 instance=ExtResource("7_sdm4q")]
+position = Vector2(-384, 576)
+radius = 0.25
+
+[node name="Bumper92" parent="VictoryPit/BumpersV" index="28" unique_id=1791388079 instance=ExtResource("7_sdm4q")]
+position = Vector2(384, 576)
+radius = 0.25
+
+[node name="Bumper93" parent="VictoryPit/BumpersV" index="29" unique_id=1366181292 instance=ExtResource("7_sdm4q")]
+position = Vector2(-192, 576)
+radius = 0.25
+
+[node name="Bumper94" parent="VictoryPit/BumpersV" index="30" unique_id=1117426141 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 576)
+radius = 0.25
+
+[node name="Bumper95" parent="VictoryPit/BumpersV" index="31" unique_id=1571487365 instance=ExtResource("7_sdm4q")]
+position = Vector2(192, 576)
+radius = 0.25
+
+[node name="Bumper96" parent="VictoryPit/BumpersV" index="32" unique_id=2005948986 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 768)
+radius = 0.25
+
+[node name="Bumper97" parent="VictoryPit/BumpersV" index="33" unique_id=2011389369 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, 768)
+
+[node name="Bumper98" parent="VictoryPit/BumpersV" index="34" unique_id=949034660 instance=ExtResource("7_sdm4q")]
+position = Vector2(96, 768)
+
+[node name="Bumper99" parent="VictoryPit/BumpersV" index="35" unique_id=1045216137 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 768)
+radius = 0.25
+
+[node name="Bumper100" parent="VictoryPit/BumpersV" index="36" unique_id=1387089054 instance=ExtResource("7_sdm4q")]
+position = Vector2(-384, 960)
+radius = 0.25
+
+[node name="Bumper101" parent="VictoryPit/BumpersV" index="37" unique_id=1808422322 instance=ExtResource("7_sdm4q")]
+position = Vector2(384, 960)
+radius = 0.25
+
+[node name="Bumper102" parent="VictoryPit/BumpersV" index="38" unique_id=1447365589 instance=ExtResource("7_sdm4q")]
+position = Vector2(-192, 960)
+radius = 0.25
+
+[node name="Bumper103" parent="VictoryPit/BumpersV" index="39" unique_id=1117062514 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 960)
+radius = 0.25
+
+[node name="Bumper104" parent="VictoryPit/BumpersV" index="40" unique_id=1152008930 instance=ExtResource("7_sdm4q")]
+position = Vector2(192, 960)
+radius = 0.25
+
+[node name="Bumper105" parent="VictoryPit/BumpersV" index="41" unique_id=1153327713 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 1152)
+radius = 0.25
+
+[node name="Bumper106" parent="VictoryPit/BumpersV" index="42" unique_id=824737319 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, 1152)
+radius = 0.25
+
+[node name="Bumper107" parent="VictoryPit/BumpersV" index="43" unique_id=842449140 instance=ExtResource("7_sdm4q")]
+position = Vector2(96, 1152)
+radius = 0.25
+
+[node name="Bumper108" parent="VictoryPit/BumpersV" index="44" unique_id=824271738 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 1152)
+radius = 0.25
+
+[node name="Bumper109" parent="VictoryPit/BumpersV" index="45" unique_id=271786397 instance=ExtResource("7_sdm4q")]
+position = Vector2(-384, 960)
+radius = 0.25
+
+[node name="Bumper110" parent="VictoryPit/BumpersV" index="46" unique_id=411680590 instance=ExtResource("7_sdm4q")]
+position = Vector2(384, 960)
+radius = 0.25
+
+[node name="Bumper111" parent="VictoryPit/BumpersV" index="47" unique_id=496695569 instance=ExtResource("7_sdm4q")]
+position = Vector2(-192, 960)
+radius = 0.25
+
+[node name="Bumper112" parent="VictoryPit/BumpersV" index="48" unique_id=1682516469 instance=ExtResource("7_sdm4q")]
+position = Vector2(0, 960)
+radius = 0.25
+
+[node name="Bumper113" parent="VictoryPit/BumpersV" index="49" unique_id=2019045557 instance=ExtResource("7_sdm4q")]
+position = Vector2(192, 960)
+radius = 0.25
+
+[node name="Bumper114" parent="VictoryPit/BumpersV" index="50" unique_id=1949037873 instance=ExtResource("7_sdm4q")]
+position = Vector2(-288, 1152)
+
+[node name="Bumper115" parent="VictoryPit/BumpersV" index="51" unique_id=1428279920 instance=ExtResource("7_sdm4q")]
+position = Vector2(-96, 1152)
+radius = 0.25
+
+[node name="Bumper116" parent="VictoryPit/BumpersV" index="52" unique_id=640484647 instance=ExtResource("7_sdm4q")]
+position = Vector2(96, 1152)
+radius = 0.25
+
+[node name="Bumper117" parent="VictoryPit/BumpersV" index="53" unique_id=749217088 instance=ExtResource("7_sdm4q")]
+position = Vector2(288, 1152)
